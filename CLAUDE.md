@@ -210,7 +210,7 @@ Al cambiar archivos del *app shell*, **subir la versión de la constante `CACHE`
 
 ## 7. Estado actual
 
-**Versión 2.0.0** — Funcional y desplegable.
+**Versión 2.0.0** — Funcional y **desplegada en producción**: https://millonario-instrumentacion.vercel.app
 
 ✅ Implementado:
 
@@ -237,6 +237,18 @@ Al cambiar archivos del *app shell*, **subir la versión de la constante `CACHE`
 ## Registro de cambios
 
 > Añadir una entrada por cada modificación relevante. Lo más reciente arriba.
+
+### 14/08/2026 — Publicación en GitHub y despliegue en producción
+
+La aplicación ya está en línea. No hay cambios de código: solo publicación e infraestructura.
+
+- **URL pública del juego:** https://millonario-instrumentacion.vercel.app
+- **Repositorio:** https://github.com/JustCoperDavid/millonario-instrumentacion (público)
+- **Rama por defecto renombrada** de `master` a `main`.
+- **Proyecto Vercel** `millonario-instrumentacion` (equipo `just-coper-s-projects`), preset *Other*, sin build command ni output directory.
+- **`GAME_SECRET` definida en el entorno de producción** de Vercel con una cadena aleatoria de 32 bytes. Su valor **no está en el repositorio** ni en este archivo; para rotarla, ver §5.
+- **Despliegue automático activado:** el repositorio de GitHub está conectado al proyecto, así que cada push a `main` despliega a producción y cada rama o PR genera un *preview*.
+- **Verificado en producción:** `/api/health` responde `{"ok":true,"entorno":"vercel"}`, `/manifest.json` y `/` devuelven 200, `/api/game/start` entrega la pregunta de nivel 1 **sin filtrar `respuesta_correcta` ni `explicacion`**, y los tokens van firmados con el secreto de producción (no con el de desarrollo del repo).
 
 ### 2.0.0 — 14/08/2026 — Migración a Vercel + PWA
 
