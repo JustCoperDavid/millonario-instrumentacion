@@ -1,15 +1,23 @@
 const express = require('express');
-const { getQuestionByLevel, sanitizeQuestion } = require('../questions');
+const { sanitizeQuestion } = require('../questions');
+const { preguntaDeNivel } = require('../seleccion');
 const ladder = require('../prizeLadder');
 const { encodeState, decodeState, nuevaPartida } = require('../session');
 const { guardarPartida } = require('../rankingStore');
 
 const router = express.Router();
 
+// La pregunta del nivel actual, sorteada a partir de la semilla de la partida y
+// con las opciones ya barajadas. Al derivarse siempre igual, todas las rutas de
+// una misma partida ven exactamente la misma pregunta y el mismo orden.
+function preguntaActual(state) {
+  return preguntaDeNivel(state.seed, state.level);
+}
+
 /** Construye la respuesta que se envía al cliente a partir del estado interno. */
 function payload(state, extra = {}) {
   const question = state.status === 'playing'
-    ? sanitizeQuestion(getQuestionByLevel(state.level))
+    ? sanitizeQuestion(preguntaActual(state))
     : null;
 
   return {
@@ -60,7 +68,7 @@ router.post('/state', requireState, (req, res) => {
 // --- Responder la pregunta actual ---
 router.post('/answer', requireState, requirePlaying, async (req, res) => {
   const state = req.gameState;
-  const question = getQuestionByLevel(state.level);
+  const question = preguntaActual(state);
   if (!question) {
     return res.status(400).json({ error: 'No hay pregunta para este nivel' });
   }
@@ -123,7 +131,7 @@ router.post('/joker/fifty', requireState, requirePlaying, (req, res) => {
   const state = req.gameState;
   if (!state.jokers.fifty) return res.status(400).json({ error: 'Comodín ya usado' });
 
-  const question = getQuestionByLevel(state.level);
+  const question = preguntaActual(state);
   const incorrectas = [0, 1, 2, 3].filter(i => i !== question.respuesta_correcta);
   const eliminar = incorrectas.sort(() => Math.random() - 0.5).slice(0, 2);
 
@@ -136,7 +144,7 @@ router.post('/joker/public', requireState, requirePlaying, (req, res) => {
   const state = req.gameState;
   if (!state.jokers.public) return res.status(400).json({ error: 'Comodín ya usado' });
 
-  const question = getQuestionByLevel(state.level);
+  const question = preguntaActual(state);
   // El público acierta más en niveles bajos y duda más en los altos
   const fiabilidad = Math.max(0.35, 0.85 - state.level * 0.03);
   const pesos = [0, 1, 2, 3].map(i =>
@@ -157,7 +165,7 @@ router.post('/joker/phone', requireState, requirePlaying, (req, res) => {
   const state = req.gameState;
   if (!state.jokers.phone) return res.status(400).json({ error: 'Comodín ya usado' });
 
-  const question = getQuestionByLevel(state.level);
+  const question = preguntaActual(state);
   // El experto acierta menos según sube la dificultad
   const probabilidad = Math.max(0.5, 0.9 - state.level * 0.025);
   const acierta = Math.random() < probabilidad;

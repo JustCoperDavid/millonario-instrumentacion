@@ -60,17 +60,36 @@ function decodeState(token) {
   }
 }
 
+/**
+ * Deriva bytes pseudoaleatorios de un mensaje usando la clave del juego.
+ *
+ * Es lo que permite sortear la pregunta de cada nivel y el orden de las opciones
+ * SIN guardarlos en el token: basta con llevar la semilla y volver a derivar en
+ * cada petición. Dos ventajas:
+ *  - El resultado es estable dentro de una partida, así que el 50:50, el público
+ *    y la respuesta ven exactamente la misma pregunta y el mismo orden.
+ *  - Como la derivación va firmada con GAME_SECRET, que solo conoce el servidor,
+ *    el cliente no puede deducir qué le va a tocar aunque lea su propio token y
+ *    tenga delante el banco de preguntas del repositorio público.
+ */
+function derivar(mensaje) {
+  return crypto.createHmac('sha256', SECRET).update(String(mensaje)).digest();
+}
+
 /** Estado inicial de una partida nueva. */
 function nuevaPartida(playerName) {
   return {
-    v: 1,
+    v: 2,
     playerName: String(playerName || 'Jugador').slice(0, 40),
     level: 1,
     status: 'playing', // playing | won | lost | quit
     prize: '0€',
     jokers: { fifty: true, public: true, phone: true },
+    // Semilla de la partida: de ella se derivan las preguntas y el orden de las
+    // opciones. Es lo único que hace falta guardar para que la partida no cambie.
+    seed: crypto.randomBytes(9).toString('base64url'),
     startedAt: Date.now()
   };
 }
 
-module.exports = { encodeState, decodeState, nuevaPartida };
+module.exports = { encodeState, decodeState, nuevaPartida, derivar };

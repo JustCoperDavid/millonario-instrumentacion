@@ -1,11 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "juego": "¿Quién Quiere Ser Millonario? - Edición Instrumentación Industrial",
-  "escalera_premios": [
-    "100€", "200€", "300€", "500€", "1.000€",
-    "2.000€", "4.000€", "8.000€", "16.000€", "32.000€",
-    "64.000€", "125.000€", "250.000€", "500.000€", "1.000.000€"
-  ],
+  "escalera_premios": ["100€", "200€", "300€", "500€", "1.000€", "2.000€", "4.000€", "8.000€", "16.000€", "32.000€", "64.000€", "125.000€", "250.000€", "500.000€", "1.000.000€"],
   "niveles_seguros": [5, 10],
   "preguntas": [
     {
@@ -15,170 +11,957 @@
       "pregunta": "¿Qué magnitud física mide principalmente un termopar?",
       "opciones": ["Presión", "Temperatura", "Caudal", "Nivel"],
       "respuesta_correcta": 1,
-      "explicacion": "Un termopar genera una fem (efecto Seebeck) proporcional a la diferencia de temperatura entre su unión caliente y fría."
+      "explicacion": "El termopar genera una pequeña tensión proporcional a la diferencia de temperatura entre su unión de medida y la unión de referencia (efecto Seebeck). Es el sensor de temperatura más extendido en la industria por su robustez y su amplio rango."
     },
+    {
+      "nivel": 1,
+      "categoria": "Sensores y medición",
+      "dificultad": "muy fácil",
+      "pregunta": "¿Qué mide un manómetro?",
+      "opciones": ["Presión", "Temperatura", "Caudal másico", "Conductividad"],
+      "respuesta_correcta": 0,
+      "explicacion": "El manómetro es el indicador local de presión de toda la vida. El tipo más común es el de tubo Bourdon, que se deforma al aumentar la presión y mueve la aguja a través de un mecanismo de engranajes."
+    },
+    {
+      "nivel": 1,
+      "categoria": "Señales y comunicaciones",
+      "dificultad": "muy fácil",
+      "pregunta": "En un lazo de 4-20 mA, ¿qué tipo de señal eléctrica transporta la información?",
+      "opciones": ["Corriente", "Tensión", "Frecuencia", "Resistencia"],
+      "respuesta_correcta": 0,
+      "explicacion": "Se transmite en corriente, no en tensión. La ventaja es enorme en campo: la corriente es la misma en todo el lazo, así que la caída de tensión en cables largos no falsea la medida, cosa que sí ocurriría con una señal en voltios."
+    },
+    {
+      "nivel": 1,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "muy fácil",
+      "pregunta": "Sales a campo a revisar un lazo. ¿Qué herramienta básica usarías para medir tensión, corriente y resistencia?",
+      "opciones": ["Un multímetro", "Una llave dinamométrica", "Un manómetro patrón", "Un tacómetro"],
+      "respuesta_correcta": 0,
+      "explicacion": "El multímetro (o polímetro) es la herramienta imprescindible del instrumentista. Los modelos de campo suelen incluir además medida de mA en lazo y, algunos, alimentación de lazo a 24 V para probar transmisores en banco."
+    },
+    {
+      "nivel": 1,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "muy fácil",
+      "pregunta": "¿Cuál es el elemento final de control más habitual en un lazo de regulación de proceso?",
+      "opciones": ["La válvula de control", "El transmisor", "El termopar", "La placa de orificio"],
+      "respuesta_correcta": 0,
+      "explicacion": "El elemento final es el que actúa físicamente sobre el proceso. La válvula de control es el caso típico: recibe la salida del controlador y modifica el caudal. El transmisor y el termopar miden, no actúan."
+    },
+    {
+      "nivel": 1,
+      "categoria": "Documentación técnica",
+      "dificultad": "muy fácil",
+      "pregunta": "¿Qué significan las siglas P&ID?",
+      "opciones": ["Diagrama de Tuberías e Instrumentación", "Programa de Inspección y Diagnóstico", "Panel de Indicadores Digitales", "Protocolo de Identificación de Datos"],
+      "respuesta_correcta": 0,
+      "explicacion": "Del inglés Piping and Instrumentation Diagram. Es el plano de referencia del instrumentista: muestra equipos, líneas, instrumentos y lazos de control, y es lo primero que se consulta antes de tocar nada en planta."
+    },
+    {
+      "nivel": 1,
+      "categoria": "Instalación y montaje",
+      "dificultad": "muy fácil",
+      "pregunta": "En una planta, cuando se dice que un instrumento está «en campo», ¿a qué se refiere?",
+      "opciones": ["A que está montado en la planta, junto al proceso", "A que está guardado en el almacén", "A que está pendiente de calibrar", "A que se controla por radio"],
+      "respuesta_correcta": 0,
+      "explicacion": "«En campo» significa instalado a pie de proceso, frente a los equipos que están «en sala» (sala de control o de racks). La distinción importa porque el equipo de campo está expuesto a la intemperie, vibración y atmósferas peligrosas."
+    },
+
     {
       "nivel": 2,
       "categoria": "Señales y comunicaciones",
-      "dificultad": "fácil",
+      "dificultad": "muy fácil",
       "pregunta": "¿Cuál es el rango estándar de la señal analógica de corriente más usada en instrumentación industrial?",
-      "opciones": ["0-5 V", "4-20 mA", "1-10 V", "10-50 mA"],
+      "opciones": ["0-10 mA", "4-20 mA", "0-100 mA", "10-50 mA"],
       "respuesta_correcta": 1,
-      "explicacion": "4-20 mA es el estándar de facto para transmisión analógica de señales de proceso, con 4 mA como 'vivo cero' para detectar fallos de lazo."
+      "explicacion": "El 4-20 mA es el estándar universal. El 0 % de la medida son 4 mA y el 100 % son 20 mA. Existió el 10-50 mA, pero se abandonó por consumo y por seguridad en áreas clasificadas."
+    },
+    {
+      "nivel": 2,
+      "categoria": "Sensores y medición",
+      "dificultad": "muy fácil",
+      "pregunta": "¿Qué resistencia presenta una sonda Pt100 a 0 °C?",
+      "opciones": ["100 ohmios", "0 ohmios", "1000 ohmios", "50 ohmios"],
+      "respuesta_correcta": 0,
+      "explicacion": "De ahí le viene el nombre: platino (Pt) con 100 ohmios a 0 °C. Sube aproximadamente 0,385 ohmios por cada grado. Su hermana la Pt1000 da 1000 ohmios a 0 °C y se usa cuando interesa menos influencia del cable."
+    },
+    {
+      "nivel": 2,
+      "categoria": "Documentación técnica",
+      "dificultad": "muy fácil",
+      "pregunta": "Encuentras en campo un instrumento con la placa «PT-101». ¿De qué se trata?",
+      "opciones": ["Un transmisor de presión", "Un transmisor de temperatura", "Un pulsador de parada", "Una placa de orificio"],
+      "respuesta_correcta": 0,
+      "explicacion": "Según ISA-5.1, la primera letra indica la variable (P = presión) y la siguiente la función (T = transmisor). Así, TT sería transmisor de temperatura, LIC controlador indicador de nivel y FI indicador de caudal."
+    },
+    {
+      "nivel": 2,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "muy fácil",
+      "pregunta": "Quieres medir con el multímetro los miliamperios que circulan por un lazo 4-20 mA. ¿Cómo debes conectarlo?",
+      "opciones": ["En serie, abriendo el lazo", "En paralelo con el transmisor", "En paralelo con la resistencia de carga", "Entre el positivo y tierra"],
+      "respuesta_correcta": 0,
+      "explicacion": "La corriente se mide siempre en serie: hay que abrir el lazo e intercalar el multímetro. Si lo conectas en paralelo, cortocircuitas ese tramo. Muchos transmisores traen bornes de test que permiten medir sin cortar el lazo."
+    },
+    {
+      "nivel": 2,
+      "categoria": "Calibración y metrología",
+      "dificultad": "muy fácil",
+      "pregunta": "En un instrumento calibrado de 0 a 10 bar, ¿qué es el «span» o campo de medida?",
+      "opciones": ["10 bar, la diferencia entre el límite superior e inferior", "0 bar, el valor mínimo", "10 bar, el valor máximo absoluto del sensor", "5 bar, el valor central"],
+      "respuesta_correcta": 0,
+      "explicacion": "El span es la amplitud del rango: límite superior menos límite inferior. En 0-10 bar el span son 10 bar, pero en un rango 2-12 bar el span también son 10 bar aunque el cero esté desplazado (elevación de cero)."
+    },
+    {
+      "nivel": 2,
+      "categoria": "Instalación y montaje",
+      "dificultad": "muy fácil",
+      "pregunta": "¿Cuál es la tensión de alimentación más habitual de un lazo de 4-20 mA a dos hilos?",
+      "opciones": ["24 V en corriente continua", "230 V en corriente alterna", "5 V en corriente continua", "400 V en corriente alterna"],
+      "respuesta_correcta": 0,
+      "explicacion": "Los 24 V CC son el estándar de facto. En un transmisor a dos hilos, los mismos dos conductores llevan la alimentación y la señal: el instrumento se alimenta del propio lazo y modula el consumo entre 4 y 20 mA."
+    },
+    {
+      "nivel": 2,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "muy fácil",
+      "pregunta": "¿Qué fluido acciona habitualmente el actuador de una válvula de control neumática?",
+      "opciones": ["Aire comprimido de instrumentos", "Aceite hidráulico", "Vapor de baja presión", "Nitrógeno líquido"],
+      "respuesta_correcta": 0,
+      "explicacion": "El aire de instrumentos, típicamente entre 4 y 7 bar, seco y filtrado. Debe estar libre de aceite y humedad porque la condensación o la suciedad atascan posicionadores y electroválvulas, una de las averías más comunes en campo."
+    },
+
+    {
+      "nivel": 3,
+      "categoria": "Sensores y medición",
+      "dificultad": "fácil",
+      "pregunta": "¿Qué instrumento se utiliza típicamente para medir la presión en una tubería de proceso y enviarla a la sala de control?",
+      "opciones": ["Un transmisor de presión", "Un termopar", "Un caudalímetro de turbina", "Un interruptor de nivel"],
+      "respuesta_correcta": 0,
+      "explicacion": "El transmisor de presión convierte la presión del proceso en una señal normalizada (4-20 mA, HART, Fieldbus) que viaja hasta el sistema de control. El manómetro, en cambio, solo indica localmente."
     },
     {
       "nivel": 3,
       "categoria": "Sensores y medición",
       "dificultad": "fácil",
-      "pregunta": "¿Qué instrumento se utiliza típicamente para medir la presión en una tubería de proceso?",
-      "opciones": ["Termopar", "Manómetro / transmisor de presión", "Rotámetro", "Higrómetro"],
-      "respuesta_correcta": 1,
-      "explicacion": "El manómetro (medición local) y el transmisor de presión (medición remota, 4-20 mA) son los instrumentos habituales para presión."
+      "pregunta": "¿De qué materiales están hechos los dos hilos de un termopar tipo K?",
+      "opciones": ["Cromel y Alumel", "Hierro y Constantán", "Cobre y Constantán", "Platino y Rodio"],
+      "respuesta_correcta": 0,
+      "explicacion": "El tipo K es Cromel (NiCr) y Alumel (NiAl), el más usado por su rango amplio (hasta unos 1200 °C) y su precio. El tipo J es hierro-constantán, el T cobre-constantán y los tipos S, R y B son de platino-rodio para alta temperatura."
     },
+    {
+      "nivel": 3,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "fácil",
+      "pregunta": "Un lazo de 4-20 mA marca 0 mA en la entrada del sistema de control. ¿Cuál es la causa más probable?",
+      "opciones": ["El lazo está abierto: cable cortado, borne suelto o transmisor sin alimentación", "El proceso está exactamente al 0 % de la escala", "El transmisor está saturado por exceso de medida", "El rango está mal configurado en el transmisor"],
+      "respuesta_correcta": 0,
+      "explicacion": "Ésta es la gran ventaja del «cero vivo»: al 0 % de proceso el transmisor da 4 mA, no 0 mA. Por tanto 0 mA no es una medida válida, sino la firma de un lazo interrumpido o sin alimentación."
+    },
+    {
+      "nivel": 3,
+      "categoria": "Documentación técnica",
+      "dificultad": "fácil",
+      "pregunta": "En un P&ID aparece el instrumento «LSHH-205». ¿Qué es?",
+      "opciones": ["Un interruptor de nivel muy alto", "Un lazo de seguridad de dos hilos", "Un indicador local de nivel", "Un limitador de velocidad hidráulico"],
+      "respuesta_correcta": 0,
+      "explicacion": "L = nivel, S = switch (interruptor), HH = High-High, nivel muy alto. Estas letras dobles indican el segundo escalón de alarma y suelen ir asociadas a enclavamientos de seguridad, no a simple aviso al operador."
+    },
+    {
+      "nivel": 3,
+      "categoria": "Instalación y montaje",
+      "dificultad": "fácil",
+      "pregunta": "En la medida de caudal por presión diferencial, ¿para qué sirve el manifold de tres vías montado bajo el transmisor?",
+      "opciones": ["Para bloquear las tomas de proceso y ecualizar ambas cámaras antes de poner a cero", "Para regular la presión de aire de instrumentos", "Para filtrar las partículas del fluido de proceso", "Para conmutar entre dos placas de orificio"],
+      "respuesta_correcta": 0,
+      "explicacion": "Tiene dos válvulas de bloqueo (alta y baja) y una de ecualización. Abriendo la ecualización se igualan las dos cámaras, lo que permite verificar y ajustar el cero del transmisor sin desmontarlo ni despresurizar la línea."
+    },
+    {
+      "nivel": 3,
+      "categoria": "Calibración y metrología",
+      "dificultad": "fácil",
+      "pregunta": "En un instrumento, ¿qué es la histéresis?",
+      "opciones": ["La diferencia de lectura en un mismo punto según se llegue subiendo o bajando", "El tiempo que tarda en estabilizarse tras un escalón", "La desviación máxima respecto al patrón de referencia", "La variación de la salida cuando la entrada no cambia"],
+      "respuesta_correcta": 0,
+      "explicacion": "Por eso una calibración correcta se hace en ambos sentidos: se sube 0-25-50-75-100 % y se baja 100-75-50-25-0 %. La diferencia entre ambas curvas en cada punto es la histéresis, causada por rozamientos y holguras mecánicas."
+    },
+    {
+      "nivel": 3,
+      "categoria": "Control y automatización",
+      "dificultad": "fácil",
+      "pregunta": "En un lazo de control cerrado, ¿qué es el «set point» o consigna?",
+      "opciones": ["El valor al que se desea mantener la variable de proceso", "El valor que mide realmente el transmisor", "La señal de salida que va a la válvula", "El límite físico máximo del instrumento"],
+      "respuesta_correcta": 0,
+      "explicacion": "El controlador compara la consigna (lo que queremos) con la variable de proceso (lo que hay) y actúa sobre el elemento final para anular la diferencia entre ambas, que es lo que se llama error."
+    },
+
     {
       "nivel": 4,
       "categoria": "Sensores y medición",
-      "dificultad": "fácil-media",
+      "dificultad": "fácil",
       "pregunta": "¿Cuál de los siguientes es un elemento primario clásico para medir caudal por presión diferencial?",
-      "opciones": ["Placa orificio", "Termorresistencia Pt100", "Célula de carga", "Encoder óptico"],
+      "opciones": ["La placa de orificio", "El termopar", "El presostato", "El potenciómetro"],
       "respuesta_correcta": 0,
-      "explicacion": "La placa orificio genera una caída de presión proporcional al cuadrado del caudal, principio usado desde hace más de un siglo."
+      "explicacion": "La placa de orificio provoca una pérdida de carga y el caudal se deduce de la presión diferencial que genera. Ojo: la relación no es lineal, el caudal es proporcional a la raíz cuadrada de la diferencial."
     },
+    {
+      "nivel": 4,
+      "categoria": "Instalación y montaje",
+      "dificultad": "fácil",
+      "pregunta": "Ves manómetros rellenos de glicerina junto a una bomba. ¿Por qué llevan ese relleno?",
+      "opciones": ["Para amortiguar la vibración y las pulsaciones y que la aguja no se destruya", "Para poder medir temperaturas más altas", "Para aumentar la precisión de la medida", "Para evitar la congelación en invierno"],
+      "respuesta_correcta": 0,
+      "explicacion": "El líquido amortigua las pulsaciones de la bomba y las vibraciones, alarga la vida del mecanismo y hace legible la aguja. Además lubrica el movimiento y evita la condensación interna que oxidaría el Bourdon."
+    },
+    {
+      "nivel": 4,
+      "categoria": "Señales y comunicaciones",
+      "dificultad": "fácil",
+      "pregunta": "¿Por qué el estándar analógico arranca en 4 mA y no en 0 mA?",
+      "opciones": ["Para poder distinguir el 0 % de proceso de un fallo de lazo y alimentar el transmisor", "Porque los conversores no admiten valores por debajo de 4 mA", "Para reducir el consumo eléctrico de la instalación", "Porque así lo exige la normativa de áreas clasificadas"],
+      "respuesta_correcta": 0,
+      "explicacion": "Es el llamado «cero vivo». Con 4 mA como mínimo, cualquier lectura por debajo delata una avería, y esos 4 mA de corriente residual sirven además para alimentar la electrónica de un transmisor a dos hilos."
+    },
+    {
+      "nivel": 4,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "fácil",
+      "pregunta": "¿Qué expresa el coeficiente Cv de una válvula de control?",
+      "opciones": ["Su capacidad de caudal para una pérdida de carga dada", "La fuerza máxima que ejerce el actuador", "El tiempo de carrera completa del vástago", "La temperatura máxima admisible del cuerpo"],
+      "respuesta_correcta": 0,
+      "explicacion": "El Cv es el caudal de agua en galones por minuto que atraviesa la válvula totalmente abierta con una pérdida de carga de 1 psi. Es el parámetro básico del dimensionado: un Cv mal elegido deja la válvula trabajando casi cerrada o saturada."
+    },
+    {
+      "nivel": 4,
+      "categoria": "Áreas clasificadas y ATEX",
+      "dificultad": "fácil",
+      "pregunta": "En la clasificación ATEX de atmósferas explosivas por gases, ¿qué caracteriza a una Zona 1?",
+      "opciones": ["Es probable que se forme atmósfera explosiva en funcionamiento normal, de forma ocasional", "La atmósfera explosiva está presente de forma continua o durante largos periodos", "La atmósfera explosiva no es probable y, si aparece, dura poco", "Es una zona sin ningún riesgo de explosión"],
+      "respuesta_correcta": 0,
+      "explicacion": "Zona 0: presencia continua o prolongada. Zona 1: probable de forma ocasional en operación normal. Zona 2: poco probable y de corta duración. Para polvos la numeración equivalente es 20, 21 y 22."
+    },
+    {
+      "nivel": 4,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "fácil",
+      "pregunta": "Un transmisor de temperatura envía una señal que oscila sin parar aunque el proceso está estable. Revisas el cableado. ¿Qué causa investigarías primero?",
+      "opciones": ["Ruido eléctrico inducido por falta de apantallamiento o mala puesta a tierra", "Que el rango del transmisor sea demasiado amplio", "Que la sonda sea de tipo K en lugar de Pt100", "Que la alimentación sea de 24 V en lugar de 12 V"],
+      "respuesta_correcta": 0,
+      "explicacion": "Las señales de bajo nivel son muy sensibles a interferencias de motores y variadores. La pantalla del cable debe conectarse a tierra en un solo extremo, normalmente en sala, para evitar bucles de masa que inyectan ruido."
+    },
+    {
+      "nivel": 4,
+      "categoria": "Control y automatización",
+      "dificultad": "fácil",
+      "pregunta": "¿Qué diferencia a un control en lazo cerrado de uno en lazo abierto?",
+      "opciones": ["El lazo cerrado realimenta la medida real y corrige el error; el abierto no", "El lazo cerrado usa válvulas y el abierto usa bombas", "El lazo cerrado es digital y el abierto es analógico", "El lazo cerrado necesita dos transmisores y el abierto solo uno"],
+      "respuesta_correcta": 0,
+      "explicacion": "La realimentación es la clave: en lazo cerrado el controlador mide el resultado de su propia acción y se corrige. En lazo abierto actúa a ciegas, sin comprobar si el efecto deseado se ha producido."
+    },
+
     {
       "nivel": 5,
       "categoria": "Control y automatización",
       "dificultad": "media",
       "pregunta": "¿Qué significan las siglas PLC?",
-      "opciones": [
-        "Programmable Logic Controller (Controlador Lógico Programable)",
-        "Process Level Calibrator",
-        "Pressure Loop Circuit",
-        "Primary Line Connector"
-      ],
+      "opciones": ["Controlador Lógico Programable", "Panel de Lazos Cerrados", "Programa de Línea de Control", "Protocolo Local de Comunicación"],
       "respuesta_correcta": 0,
-      "explicacion": "El PLC es un controlador industrial programable usado para automatizar procesos lógicos y secuenciales.",
-      "punto_seguro": true
+      "explicacion": "Del inglés Programmable Logic Controller. Es el autómata que ejecuta la lógica de control de la planta. Frente al DCS, el PLC destaca en lógica discreta y alta velocidad, mientras que el DCS está orientado a lazos continuos de proceso."
     },
+    {
+      "nivel": 5,
+      "categoria": "Calibración y metrología",
+      "dificultad": "media",
+      "pregunta": "Un transmisor está configurado de 0 a 200 °C con salida 4-20 mA lineal. El proceso está a 100 °C. ¿Qué corriente deberías medir en el lazo?",
+      "opciones": ["12 mA", "10 mA", "14 mA", "16 mA"],
+      "respuesta_correcta": 0,
+      "explicacion": "100 °C es el 50 % del rango. Como el span de corriente es de 16 mA (de 4 a 20), el 50 % son 8 mA por encima del cero vivo: 4 + 8 = 12 mA. La fórmula general es mA = 4 + 16 × (valor − mínimo) / span."
+    },
+    {
+      "nivel": 5,
+      "categoria": "Sensores y medición",
+      "dificultad": "media",
+      "pregunta": "¿Por qué una RTD Pt100 se conecta habitualmente a tres hilos en lugar de a dos?",
+      "opciones": ["Para compensar la resistencia del cable y que no falsee la medida", "Para poder alimentar el transmisor desde la propia sonda", "Para tener un hilo de reserva por si se rompe uno", "Para duplicar la velocidad de respuesta del sensor"],
+      "respuesta_correcta": 0,
+      "explicacion": "La medida es una resistencia, así que la del propio cable se suma y falsea la lectura. El tercer hilo permite al transmisor medir esa resistencia parásita y restarla. Para máxima exactitud se usan cuatro hilos, que la eliminan por completo."
+    },
+    {
+      "nivel": 5,
+      "categoria": "Áreas clasificadas y ATEX",
+      "dificultad": "media",
+      "pregunta": "¿En qué se basa el modo de protección «seguridad intrínseca» (Ex i)?",
+      "opciones": ["En limitar la energía del circuito para que no pueda provocar una chispa capaz de inflamar", "En encerrar el equipo en una envolvente que resista la explosión interna", "En presurizar la carcasa con aire limpio para desplazar el gas", "En sumergir los componentes en resina o arena"],
+      "respuesta_correcta": 0,
+      "explicacion": "Ex i limita la energía disponible (tensión, corriente y almacenamiento) por debajo del umbral de ignición mediante barreras Zener o aisladores galvánicos. Es el único modo que permite trabajar en caliente en zona clasificada."
+    },
+    {
+      "nivel": 5,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "media",
+      "pregunta": "¿Cuál es la función principal de un posicionador montado sobre una válvula de control?",
+      "opciones": ["Garantizar que el vástago alcanza la posición ordenada por el controlador", "Cortar el aire de instrumentos en caso de emergencia", "Medir el caudal que atraviesa la válvula", "Reducir la presión del fluido de proceso"],
+      "respuesta_correcta": 0,
+      "explicacion": "El posicionador compara la señal de consigna con la posición real del vástago y corrige, venciendo rozamientos del prensaestopas y fuerzas del proceso. Sin él, la válvula queda a merced de la histéresis mecánica."
+    },
+    {
+      "nivel": 5,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "media",
+      "pregunta": "Una medida de caudal por presión diferencial da lecturas erráticas y con deriva. Sospechas de las líneas de impulsión. ¿Cuál es la causa clásica?",
+      "opciones": ["Aire atrapado en las líneas de líquido, o condensado acumulado en las de gas", "Que la placa de orificio esté montada del derecho", "Que el transmisor esté alimentado a 24 V", "Que el manifold tenga tres vías en lugar de cinco"],
+      "respuesta_correcta": 0,
+      "explicacion": "Las columnas de las dos tomas deben ser idénticas. Una burbuja en una rama, o condensado en una sola línea de gas, introduce una diferencia de presión falsa. Por eso las líneas se purgan y se montan con pendiente hacia la toma."
+    },
+    {
+      "nivel": 5,
+      "categoria": "Control y automatización",
+      "dificultad": "media",
+      "pregunta": "En un controlador, ¿qué es la banda muerta?",
+      "opciones": ["El intervalo de variación de la entrada que no produce ningún cambio en la salida", "El tiempo que el controlador tarda en arrancar", "El rango de medida que queda fuera de la escala del transmisor", "La zona donde la válvula está completamente cerrada"],
+      "respuesta_correcta": 0,
+      "explicacion": "Es la zona de insensibilidad: la señal cambia pero nada se mueve. En válvulas suele deberse a rozamiento y holguras, y es una de las causas más frecuentes de que un lazo oscile lentamente en torno a la consigna."
+    },
+
     {
       "nivel": 6,
       "categoria": "Documentación técnica",
       "dificultad": "media",
-      "pregunta": "En un diagrama P&ID, ¿qué representa habitualmente un círculo con dos letras dentro conectado por una línea a un instrumento de campo?",
-      "opciones": [
-        "Una válvula manual",
-        "Un instrumento o función de control (según simbología ISA)",
-        "Una bomba centrífuga",
-        "Un intercambiador de calor"
-      ],
+      "pregunta": "En un P&ID, un instrumento dibujado como un círculo con una línea horizontal continua que lo cruza por el medio indica que está...",
+      "opciones": ["Montado en panel en sala de control, accesible al operador", "Montado en campo, junto al proceso", "Fuera de servicio o anulado", "Integrado dentro de otro instrumento"],
+      "respuesta_correcta": 0,
+      "explicacion": "Según ISA-5.1: círculo sin línea, instrumento local en campo; con línea continua, montado en panel principal accesible al operador; con línea discontinua, en panel auxiliar o detrás del panel, no accesible."
+    },
+    {
+      "nivel": 6,
+      "categoria": "Sensores y medición",
+      "dificultad": "media",
+      "pregunta": "Te piden instalar un caudalímetro electromagnético en una línea de gasoil. ¿Cuál es el problema?",
+      "opciones": ["El gasoil no es conductor y el electromagnético necesita un fluido conductivo", "El electromagnético no soporta líquidos inflamables", "El gasoil circula a un caudal demasiado bajo para ese principio", "El electromagnético solo funciona en tuberías verticales"],
+      "respuesta_correcta": 0,
+      "explicacion": "El principio es la ley de Faraday: el líquido debe conducir para generar la tensión inducida. Sirve para agua, ácidos o pastas, pero no para hidrocarburos ni agua desmineralizada. Ahí se recurre a Coriolis, ultrasónico o desplazamiento positivo."
+    },
+    {
+      "nivel": 6,
+      "categoria": "Instalación y montaje",
+      "dificultad": "media",
+      "pregunta": "¿Cuál es la función principal de la vaina o termopozo donde se aloja una sonda de temperatura?",
+      "opciones": ["Aislar el sensor del proceso y permitir extraerlo sin despresurizar la línea", "Aumentar la velocidad de respuesta de la medida", "Amplificar la señal del sensor antes de enviarla", "Compensar automáticamente la unión fría del termopar"],
+      "respuesta_correcta": 0,
+      "explicacion": "El termopozo protege el sensor de la presión, la corrosión y la erosión, y permite cambiarlo con la planta en marcha. A cambio penaliza el tiempo de respuesta, por lo que conviene usar pasta transmisora y la vaina más fina que admita el servicio."
+    },
+    {
+      "nivel": 6,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "media",
+      "pregunta": "Un transmisor con sonda Pt100 marca de golpe el máximo de la escala y no se mueve. ¿Qué sospechas?",
+      "opciones": ["Circuito abierto: sonda rota o un hilo suelto en la caja de conexiones", "Un cortocircuito entre los hilos de la sonda", "Que el proceso realmente ha alcanzado esa temperatura", "Que la alimentación del lazo ha caído por debajo de 24 V"],
+      "respuesta_correcta": 0,
+      "explicacion": "Al abrirse el circuito, la resistencia tiende a infinito y el transmisor lo interpreta como temperatura máxima; casi todos activan además el «burnout» hacia arriba. Un cortocircuito daría el efecto contrario: resistencia casi nula y lectura al mínimo."
+    },
+    {
+      "nivel": 6,
+      "categoria": "Calibración y metrología",
+      "dificultad": "media",
+      "pregunta": "¿Qué expresa la rangeabilidad (o turndown) de un instrumento de medida?",
+      "opciones": ["La relación entre el caudal máximo y el mínimo que puede medir dentro de su exactitud", "El tiempo que tarda en responder a un cambio brusco", "La diferencia entre el valor medido y el valor patrón", "El número de veces que puede recalibrarse antes de sustituirlo"],
+      "respuesta_correcta": 0,
+      "explicacion": "Una rangeabilidad 10:1 significa que mide bien desde el 10 % hasta el 100 % del rango. Es un dato crítico: la placa de orificio ronda 3:1 o 4:1 por la raíz cuadrada, mientras que un Coriolis puede superar 100:1."
+    },
+    {
+      "nivel": 6,
+      "categoria": "Instalación y montaje",
+      "dificultad": "media",
+      "pregunta": "Vas a montar un manómetro en una línea de vapor. ¿Qué accesorio no puede faltar?",
+      "opciones": ["Un sifón en cola de cerdo que retenga condensado y proteja el elemento", "Un filtro coalescente de partículas", "Un regulador de presión de aire de instrumentos", "Una barrera de seguridad intrínseca"],
+      "respuesta_correcta": 0,
+      "explicacion": "El sifón acumula condensado y crea un tapón de agua que impide que el vapor vivo llegue al tubo Bourdon. Sin él, la alta temperatura deforma el elemento elástico y la medida se va de forma permanente."
+    },
+    {
+      "nivel": 6,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "media",
+      "pregunta": "En una válvula todo-nada automática, ¿qué papel cumple la electroválvula (solenoide) montada sobre el actuador?",
+      "opciones": ["Dar o cortar el paso del aire al actuador según la orden eléctrica del sistema", "Regular de forma proporcional la apertura de la válvula", "Medir la posición real del vástago", "Filtrar la humedad del aire de instrumentos"],
+      "respuesta_correcta": 0,
+      "explicacion": "La electroválvula traduce una señal eléctrica todo-nada en paso o corte del aire de mando. Al desenergizarse, purga el actuador y el resorte lleva la válvula a su posición de seguridad, que es la base de los enclavamientos."
+    },
+
+    {
+      "nivel": 7,
+      "categoria": "Control y automatización",
+      "dificultad": "media-alta",
+      "pregunta": "En un controlador PID, ¿qué acción corrige el error acumulado a lo largo del tiempo y elimina el error en estado estacionario?",
+      "opciones": ["La acción Proporcional (P)", "La acción Integral (I)", "La acción Derivativa (D)", "El filtro de ruido"],
       "respuesta_correcta": 1,
-      "explicacion": "En la simbología ISA-5.1, los círculos (burbujas) representan instrumentos o funciones, identificados por letras (ej. PT = Pressure Transmitter)."
+      "explicacion": "La acción integral acumula el error en el tiempo y sigue actuando mientras exista desviación, hasta anularla. Un control solo proporcional siempre deja un error residual (offset) porque necesita error para dar salida."
     },
     {
       "nivel": 7,
       "categoria": "Control y automatización",
       "dificultad": "media-alta",
-      "pregunta": "En un controlador PID, ¿qué acción corrige el error acumulado a lo largo del tiempo (elimina el error en estado estacionario)?",
-      "opciones": ["La acción Proporcional (P)", "La acción Integral (I)", "La acción Derivativa (D)", "El filtro de ruido"],
-      "respuesta_correcta": 1,
-      "explicacion": "La acción integral acumula el error en el tiempo y actúa para eliminar el error residual en régimen permanente (offset)."
+      "pregunta": "¿Por qué la acción derivativa se usa con prudencia o se desactiva en lazos de caudal?",
+      "opciones": ["Porque amplifica el ruido de la medida, y el caudal es una señal muy ruidosa", "Porque introduce un error permanente en la consigna", "Porque ralentiza demasiado la respuesta del lazo", "Porque no es compatible con válvulas neumáticas"],
+      "respuesta_correcta": 0,
+      "explicacion": "La derivativa responde a la velocidad de cambio, así que el ruido de alta frecuencia la dispara y hace vibrar la válvula. Los lazos de caudal y presión suelen ajustarse como PI; la derivativa se reserva a procesos lentos como la temperatura."
+    },
+    {
+      "nivel": 7,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "media-alta",
+      "pregunta": "Tras subir la ganancia de un controlador, el lazo empieza a oscilar con amplitud creciente. ¿Qué haces?",
+      "opciones": ["Bajar la ganancia proporcional hasta que la oscilación se amortigüe", "Subir aún más la ganancia para que reaccione antes", "Eliminar la acción integral por completo", "Aumentar el tiempo derivativo al máximo"],
+      "respuesta_correcta": 0,
+      "explicacion": "Una oscilación creciente indica que el lazo ha entrado en inestabilidad por exceso de ganancia. Se reduce la proporcional hasta recuperar una respuesta amortiguada y, a partir de ahí, se afina la integral."
+    },
+    {
+      "nivel": 7,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "media-alta",
+      "pregunta": "En una válvula de control neumática, ¿qué determina la posición de seguridad ante un fallo de aire?",
+      "opciones": ["El resorte del actuador y su disposición respecto al obturador", "El posicionador electroneumático", "La señal de 4 mA del controlador", "El coeficiente Cv del cuerpo"],
+      "respuesta_correcta": 0,
+      "explicacion": "Al perder aire, la única energía que queda es la del muelle. Según cómo se monte, lleva la válvula a cerrada (fail close), abierta (fail open) o, con actuador de doble efecto sin muelle, la deja donde estaba (fail last)."
+    },
+    {
+      "nivel": 7,
+      "categoria": "Sensores y medición",
+      "dificultad": "media-alta",
+      "pregunta": "Mides nivel por presión hidrostática en un tanque abierto. Cambias el producto por otro más ligero. ¿Qué ocurre con la medida?",
+      "opciones": ["Indicará menos nivel del real, porque la medida depende de la densidad", "No cambiará, porque la altura es independiente del producto", "Indicará más nivel del real, por menor rozamiento", "El transmisor entrará en fallo por saturación"],
+      "respuesta_correcta": 0,
+      "explicacion": "El transmisor mide presión, no altura: P = densidad × gravedad × altura. Si baja la densidad, la misma altura genera menos presión y el instrumento indica de menos. Por eso hay que recalibrar al cambiar de producto."
+    },
+    {
+      "nivel": 7,
+      "categoria": "Sensores y medición",
+      "dificultad": "media-alta",
+      "pregunta": "¿Por qué un medidor de nivel por ultrasonidos da problemas donde uno de radar funciona bien?",
+      "opciones": ["El ultrasonido necesita medio de propagación y le afectan vapores, espuma y polvo", "El radar no puede medir líquidos, solo sólidos", "El ultrasonido solo funciona en tanques presurizados", "El radar mide por contacto y el ultrasonido no"],
+      "respuesta_correcta": 0,
+      "explicacion": "El ultrasonido es una onda mecánica: vapores, espumas, polvo y cambios de temperatura alteran la velocidad del sonido y falsean la distancia. El radar es onda electromagnética y apenas se ve afectado, aunque le penalizan las constantes dieléctricas bajas."
+    },
+    {
+      "nivel": 7,
+      "categoria": "Señales y comunicaciones",
+      "dificultad": "media-alta",
+      "pregunta": "Conectas un comunicador HART a un lazo y no consigues comunicación. ¿Qué comprobarías?",
+      "opciones": ["Que haya al menos unos 250 ohmios de resistencia de carga en el lazo", "Que el lazo esté alimentado a 12 V en lugar de 24 V", "Que el transmisor esté configurado en 0-20 mA", "Que el comunicador esté conectado en serie con el lazo"],
+      "respuesta_correcta": 0,
+      "explicacion": "La señal HART es una modulación de frecuencia superpuesta a la corriente; hace falta una impedancia mínima, unos 250 ohmios, para que aparezca como tensión legible. El comunicador se conecta en paralelo, nunca en serie."
+    },
+
+    {
+      "nivel": 8,
+      "categoria": "Sensores y medición",
+      "dificultad": "media-alta",
+      "pregunta": "¿Qué caracteriza a una RTD Pt100 frente a un termopar tipo K?",
+      "opciones": ["Mayor exactitud y estabilidad, pero menor rango de temperatura", "Mayor rango de temperatura y menor coste", "Genera su propia tensión sin necesidad de excitación", "Responde mucho más rápido a los cambios bruscos"],
+      "respuesta_correcta": 0,
+      "explicacion": "La Pt100 es más exacta, lineal y estable en el tiempo, pero llega hasta unos 600 °C y necesita excitación. El termopar alcanza temperaturas mucho mayores, es más barato y más rápido, y se autogenera, pero deriva más y es menos preciso."
+    },
+    {
+      "nivel": 8,
+      "categoria": "Calibración y metrología",
+      "dificultad": "media-alta",
+      "pregunta": "¿Qué es la compensación de unión fría en una medida con termopar?",
+      "opciones": ["Corregir la tensión con la temperatura de los bornes, que forman la segunda unión", "Enfriar el sensor antes de calibrarlo para fijar el cero", "Eliminar el efecto de la humedad en la caja de conexiones", "Compensar la resistencia del cable de extensión"],
+      "respuesta_correcta": 0,
+      "explicacion": "El termopar mide una diferencia de temperatura, no un valor absoluto. Donde los hilos llegan a los bornes se crea la unión de referencia, cuya temperatura mide el transmisor con un sensor interno para sumarla y obtener el valor real."
+    },
+    {
+      "nivel": 8,
+      "categoria": "Instalación y montaje",
+      "dificultad": "media-alta",
+      "pregunta": "Al prolongar un termopar tipo K hasta la sala, ¿qué cable debes usar?",
+      "opciones": ["Cable de extensión o compensación específico del tipo K, respetando polaridad", "Cable de cobre apantallado de sección adecuada", "Cable de par trenzado de instrumentación estándar", "Cualquier cable, porque la señal ya está normalizada a 4-20 mA"],
+      "respuesta_correcta": 0,
+      "explicacion": "Si se empalma con cobre, se crea una unión termoeléctrica parásita en el punto de empalme y la medida se desvía. Hay que usar cable de la misma pareja termoeléctrica hasta el punto de compensación, y respetar la polaridad."
+    },
+    {
+      "nivel": 8,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "media-alta",
+      "pregunta": "Una medida de caudal por placa de orificio indica el 50 % de escala. ¿Qué porcentaje de presión diferencial hay en el transmisor?",
+      "opciones": ["El 25 %, porque el caudal va con la raíz cuadrada de la diferencial", "El 50 %, porque la relación es lineal", "El 75 %, por la pérdida de carga permanente", "El 100 %, porque la diferencial siempre satura"],
+      "respuesta_correcta": 0,
+      "explicacion": "El caudal es proporcional a la raíz de la diferencial, así que la diferencial es proporcional al cuadrado del caudal: 0,5² = 0,25. Por eso estas medidas pierden exactitud a caudales bajos y hay que extraer la raíz en el transmisor o en el sistema, pero nunca en los dos."
     },
     {
       "nivel": 8,
       "categoria": "Sensores y medición",
-      "dificultad": "alta",
-      "pregunta": "¿Qué característica define a una RTD Pt100 frente a un termopar tipo K?",
-      "opciones": [
-        "Genera directamente una señal de 4-20 mA sin transmisor",
-        "Su resistencia varía de forma muy estable y lineal con la temperatura, típicamente 100 Ω a 0°C",
-        "Mide temperaturas más altas que cualquier termopar",
-        "No requiere corriente de excitación"
-      ],
-      "respuesta_correcta": 1,
-      "explicacion": "La Pt100 es una termorresistencia de platino con 100 Ω a 0°C, muy estable y lineal, aunque con rango de temperatura menor que muchos termopares."
+      "dificultad": "media-alta",
+      "pregunta": "¿Qué mide de forma directa un caudalímetro de efecto Coriolis?",
+      "opciones": ["El caudal másico, y además puede dar densidad", "El caudal volumétrico a condiciones normales", "La velocidad puntual del fluido en el eje", "La presión diferencial a través de un estrechamiento"],
+      "respuesta_correcta": 0,
+      "explicacion": "Mide masa directamente por la torsión que el fluido induce en unos tubos en vibración, sin necesitar compensación por presión ni temperatura. Además deduce la densidad de la frecuencia de resonancia, lo que permite calcular el volumen."
     },
+    {
+      "nivel": 8,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "media-alta",
+      "pregunta": "¿Cuándo conviene una válvula con característica de igual porcentaje frente a una lineal?",
+      "opciones": ["Cuando la pérdida de carga de la válvula varía mucho con el caudal del sistema", "Cuando el fluido es siempre gas y nunca líquido", "Cuando se necesita cierre estanco absoluto", "Cuando la válvula trabaja siempre entre el 90 y el 100 % de apertura"],
+      "respuesta_correcta": 0,
+      "explicacion": "La igual porcentaje compensa la caída de presión disponible: da incrementos pequeños al principio y grandes al final, de modo que la característica instalada resulta casi lineal. La lineal se reserva a sistemas donde la pérdida de carga apenas cambia."
+    },
+    {
+      "nivel": 8,
+      "categoria": "Instalación y montaje",
+      "dificultad": "media-alta",
+      "pregunta": "En invierno aparecen válvulas que se quedan bloqueadas y posicionadores erráticos. ¿Qué revisarías del aire de instrumentos?",
+      "opciones": ["El punto de rocío: la humedad condensa y se congela en los conductos", "La presión, que sube demasiado con el frío", "El caudal del compresor, que aumenta al bajar la temperatura", "El color del filtro coalescente"],
+      "respuesta_correcta": 0,
+      "explicacion": "El aire de instrumentos debe tener un punto de rocío bastante por debajo de la mínima temperatura ambiente esperada, típicamente unos 10 °C menos. Si la secadora falla, el agua condensa y se hiela en orificios y toberas."
+    },
+
     {
       "nivel": 9,
       "categoria": "Señales y comunicaciones",
       "dificultad": "alta",
       "pregunta": "¿Qué caracteriza al protocolo HART frente a una señal 4-20 mA pura?",
-      "opciones": [
-        "Sustituye completamente la señal analógica por una digital de alta velocidad",
-        "Superpone una señal digital modulada en frecuencia (FSK) sobre la señal analógica 4-20 mA existente",
-        "Solo funciona en redes inalámbricas",
-        "Requiere fibra óptica obligatoriamente"
-      ],
-      "respuesta_correcta": 1,
-      "explicacion": "HART (Highway Addressable Remote Transducer) superpone datos digitales FSK sobre la corriente 4-20 mA, permitiendo diagnóstico y configuración sin perder la señal analógica."
+      "opciones": ["Superpone comunicación digital a la señal analógica sin perturbarla", "Sustituye la señal analógica por un bus totalmente digital", "Multiplica por cuatro la velocidad de la señal analógica", "Solo funciona en instalaciones sin áreas clasificadas"],
+      "respuesta_correcta": 0,
+      "explicacion": "HART modula en frecuencia (FSK Bell 202) una señal digital sobre los 4-20 mA. Como la media de esa modulación es cero, la corriente analógica sigue siendo válida y conviven la medida de siempre y el diagnóstico digital por el mismo par de hilos."
+    },
+    {
+      "nivel": 9,
+      "categoria": "Señales y comunicaciones",
+      "dificultad": "alta",
+      "pregunta": "Según la recomendación NAMUR NE43, ¿qué indica que un transmisor entregue 3,6 mA?",
+      "opciones": ["Una condición de fallo del propio instrumento, no una medida válida", "Que el proceso está justo en el 0 % de la escala", "Que el lazo tiene una fuga a tierra", "Que el instrumento está en modo de calibración"],
+      "respuesta_correcta": 0,
+      "explicacion": "NE43 reserva zonas fuera del 4-20 mA para señalizar averías: por debajo de 3,6 mA o por encima de 21 mA es fallo del equipo. Entre 3,8 y 20,5 mA es medida válida. Esto permite al sistema distinguir un proceso en el extremo de un instrumento averiado."
+    },
+    {
+      "nivel": 9,
+      "categoria": "Calibración y metrología",
+      "dificultad": "alta",
+      "pregunta": "Mides nivel por presión diferencial en un tanque cerrado con pierna húmeda. ¿Qué ajuste necesita el transmisor?",
+      "opciones": ["Una supresión de cero, porque la columna de la pierna resta permanentemente", "Una elevación de cero, porque la pierna suma presión al lado de alta", "Ninguno, la pierna húmeda se autocompensa", "Un cambio de la extracción de raíz cuadrada"],
+      "respuesta_correcta": 0,
+      "explicacion": "La pierna húmeda aplica una presión constante en el lado de baja, de modo que con el tanque vacío el transmisor ve una diferencial negativa. Hay que suprimir el cero para reubicar el 4 mA. Y hay que vigilar su nivel: si se evapora, la medida se desvía."
+    },
+    {
+      "nivel": 9,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "alta",
+      "pregunta": "Una válvula de control hace un ruido como de grava y aparece erosionado el asiento. ¿Qué fenómeno describe mejor esa avería?",
+      "opciones": ["Cavitación: el líquido vaporiza en la vena contracta y las burbujas implosionan al recuperarse la presión", "Golpe de ariete provocado por un cierre demasiado lento", "Flashing, con el fluido en fase gas en toda la línea aguas abajo", "Resonancia mecánica del vástago con el actuador"],
+      "respuesta_correcta": 0,
+      "explicacion": "Si la presión local cae por debajo de la de vapor se forman burbujas que colapsan violentamente al recuperarse la presión aguas abajo, picando el metal. Se combate con trims anticavitación multietapa o repartiendo el salto de presión."
+    },
+    {
+      "nivel": 9,
+      "categoria": "Sensores y medición",
+      "dificultad": "alta",
+      "pregunta": "¿Qué ventaja aporta un radar de onda guiada (TDR) frente a un radar sin contacto en un tanque difícil?",
+      "opciones": ["La onda viaja confinada por la sonda, así que tolera espumas, turbulencia y baja constante dieléctrica", "No necesita ninguna alimentación eléctrica", "Puede medir sin conocer la altura del tanque", "Es inmune a la adherencia del producto en la sonda"],
+      "respuesta_correcta": 0,
+      "explicacion": "Al guiar la onda por una sonda se concentra la energía y se obtiene mucho mejor eco en productos con dieléctrica baja o con espuma. La contrapartida es que está en contacto con el producto y sufre adherencias y esfuerzos mecánicos."
+    },
+    {
+      "nivel": 9,
+      "categoria": "Señales y comunicaciones",
+      "dificultad": "alta",
+      "pregunta": "¿Cuál es la diferencia esencial entre Modbus RTU y Modbus TCP?",
+      "opciones": ["RTU es serie con trama binaria y CRC; TCP encapsula el mismo modelo de datos sobre Ethernet", "RTU es propietario y TCP es abierto", "RTU permite varios maestros y TCP solo uno", "RTU transporta datos analógicos y TCP solo digitales"],
+      "respuesta_correcta": 0,
+      "explicacion": "El modelo de registros y funciones es el mismo; cambia el transporte. RTU va por RS-485 con direccionamiento y CRC en la trama, mientras que TCP viaja por Ethernet, delega la integridad en el propio protocolo y elimina el byte de dirección."
+    },
+    {
+      "nivel": 9,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "alta",
+      "pregunta": "Un lazo con varios instrumentos empieza a dar lecturas inestables al arrancar un variador de frecuencia cercano. ¿Cuál es la actuación más correcta?",
+      "opciones": ["Revisar que la pantalla del cable esté puesta a tierra en un solo punto y separar bandejas de fuerza y señal", "Poner a tierra la pantalla en los dos extremos para reforzarla", "Sustituir todos los transmisores por otros de mayor rango", "Aumentar la tensión de alimentación del lazo a 48 V"],
+      "respuesta_correcta": 0,
+      "explicacion": "Los variadores emiten mucho ruido conmutado. La pantalla se conecta a tierra en un único extremo para evitar bucles de masa que inyectan corriente en el apantallado, y la separación física entre bandejas de fuerza y de señal es la otra medida clave."
+    },
+
+    {
+      "nivel": 10,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "alta",
+      "pregunta": "Una válvula de control está especificada como «Fail Close» (FC) o «aire para abrir». ¿Qué posición adopta ante una pérdida total de aire de instrumentos?",
+      "opciones": ["Se cierra por completo, empujada por el resorte", "Se abre por completo, empujada por el resorte", "Se queda congelada en la última posición", "Va a la posición correspondiente a 12 mA"],
+      "respuesta_correcta": 0,
+      "explicacion": "«Aire para abrir» significa que hace falta aire para vencer el muelle y abrir. Sin aire, el resorte cierra. La elección entre FC y FO no es arbitraria: se decide en el análisis de riesgos según cuál sea la posición segura para el proceso."
+    },
+    {
+      "nivel": 10,
+      "categoria": "Seguridad instrumentada",
+      "dificultad": "alta",
+      "pregunta": "Durante un mantenimiento necesitas anular temporalmente una entrada del sistema instrumentado de seguridad (bypass o MOS). ¿Qué exige la buena práctica?",
+      "opciones": ["Autorización formal, registro, tiempo limitado, señalización y medidas compensatorias", "Anularla directamente, ya que el SIS es redundante por diseño", "Dejarla anulada de forma permanente si genera alarmas repetidas", "Anularla solo si el proceso está en marcha, nunca en parada"],
+      "respuesta_correcta": 0,
+      "explicacion": "Un bypass reduce la protección real de la planta mientras dura. IEC 61511 exige procedimiento aprobado, registro, límite de tiempo, señalización visible en el sistema y vigilancia compensatoria. Los bypass olvidados están detrás de accidentes graves conocidos."
     },
     {
       "nivel": 10,
       "categoria": "Válvulas y actuadores",
       "dificultad": "alta",
-      "pregunta": "Una válvula de control especificada como 'Fail Close' (FC) o 'aire para abrir' (AO), ¿qué posición adopta ante una pérdida total de aire de instrumentos?",
-      "opciones": ["Se queda en la última posición", "Se cierra completamente", "Se abre completamente", "Oscila de forma aleatoria"],
-      "respuesta_correcta": 1,
-      "explicacion": "En una válvula 'aire para abrir' (Fail Close), la pérdida de aire hace que el resorte del actuador la cierre, garantizando una posición segura predefinida.",
-      "punto_seguro": true
+      "pregunta": "En las clases de fuga de asiento según ANSI/FCI 70-2, ¿qué caracteriza a la Clase VI?",
+      "opciones": ["Es la más estanca, con fuga máxima medida en burbujas por minuto y asiento blando", "Permite una fuga del 0,5 % del caudal nominal de la válvula", "Es la clase por defecto de cualquier válvula metal-metal", "Solo se aplica a válvulas de seguridad de resorte"],
+      "respuesta_correcta": 0,
+      "explicacion": "La Clase VI exige asiento blando y se verifica contando burbujas por minuto con aire. La Clase IV, típica de metal-metal, admite el 0,01 % del Cv. Especificar Clase VI cuando basta la IV encarece la válvula y limita la temperatura de servicio."
     },
+    {
+      "nivel": 10,
+      "categoria": "Control y automatización",
+      "dificultad": "alta",
+      "pregunta": "En la puesta en marcha, ¿en qué consiste exactamente un «loop check»?",
+      "opciones": ["Verificar el lazo completo, del sensor en campo a la indicación y la acción final en el sistema", "Comprobar solo la calibración del transmisor en el banco", "Revisar que el P&ID coincide con el plano de montaje", "Ajustar los parámetros PID con el proceso en marcha"],
+      "respuesta_correcta": 0,
+      "explicacion": "Es la prueba de extremo a extremo: se inyecta señal en campo y se confirma que llega a la tarjeta correcta, se escala bien en pantalla, dispara las alarmas previstas y mueve el elemento final. Detecta cruces de cables y errores de escalado antes de arrancar."
+    },
+    {
+      "nivel": 10,
+      "categoria": "Señales y comunicaciones",
+      "dificultad": "alta",
+      "pregunta": "¿Cuál es la diferencia fundamental entre PROFIBUS DP y PROFIBUS PA?",
+      "opciones": ["PA usa la capa física MBP a dos hilos con alimentación por bus y apto para zona clasificada; DP es RS-485 rápido para periferia", "PA es inalámbrico y DP es cableado", "PA solo transporta datos discretos y DP solo analógicos", "PA es propietario de un fabricante y DP es abierto"],
+      "respuesta_correcta": 0,
+      "explicacion": "Comparten protocolo, pero no capa física. DP va sobre RS-485 a alta velocidad para comunicar autómatas y periferia. PA usa MBP a 31,25 kbit/s, alimenta los instrumentos por el propio par y admite seguridad intrínseca, que es lo que se necesita en campo."
+    },
+    {
+      "nivel": 10,
+      "categoria": "Sensores y medición",
+      "dificultad": "alta",
+      "pregunta": "En un analizador de oxígeno en gases de combustión con celda de circonia, ¿por qué la sonda trabaja a alta temperatura?",
+      "opciones": ["Porque el electrolito de circonia solo conduce iones de oxígeno por encima de unos 600 °C", "Para evaporar el agua de la muestra antes de medirla", "Para que el gas alcance la presión de trabajo necesaria", "Porque a baja temperatura la celda se envenenaría con azufre"],
+      "respuesta_correcta": 0,
+      "explicacion": "La circonia se comporta como electrolito sólido solo caliente, y por eso la sonda lleva su propio horno. La tensión generada sigue la ecuación de Nernst y depende de la relación entre el oxígeno de la muestra y el del aire de referencia."
+    },
+    {
+      "nivel": 10,
+      "categoria": "Áreas clasificadas y ATEX",
+      "dificultad": "alta",
+      "pregunta": "Tienes que abrir en marcha una caja de conexiones en zona 1 para medir un lazo. ¿Qué condición lo permite sin permiso de trabajo en caliente?",
+      "opciones": ["Que el circuito sea de seguridad intrínseca y se use un polímetro certificado Ex", "Que la caja tenga grado de protección IP67", "Que el lazo esté alimentado a menos de 24 V", "Que se haga con la planta a menos del 50 % de carga"],
+      "respuesta_correcta": 0,
+      "explicacion": "La seguridad intrínseca limita la energía por debajo del umbral de ignición, y es el único modo que admite manipular circuitos con tensión en zona clasificada. Con envolvente antideflagrante (Ex d) hay que desenergizar antes de abrir la tapa."
+    },
+
     {
       "nivel": 11,
       "categoria": "Seguridad instrumentada",
       "dificultad": "muy alta",
-      "pregunta": "¿Qué representa el SIL (Safety Integrity Level) de un Sistema Instrumentado de Seguridad (SIS)?",
-      "opciones": [
-        "El número de sensores redundantes instalados",
-        "El nivel de precisión de calibración exigido",
-        "El nivel de reducción de riesgo requerido, definido según normas como IEC 61508/61511",
-        "La velocidad máxima de escaneo del PLC de seguridad"
-      ],
-      "respuesta_correcta": 2,
-      "explicacion": "El SIL (1 a 4) cuantifica el nivel de reducción de riesgo/fiabilidad que debe cumplir una función instrumentada de seguridad, según IEC 61508/61511."
+      "pregunta": "¿Qué representa el SIL (Safety Integrity Level) de un Sistema Instrumentado de Seguridad?",
+      "opciones": ["El nivel de reducción de riesgo que aporta la función, ligado a su probabilidad de fallo a demanda", "La presión máxima que soportan los instrumentos del lazo", "El número de instrumentos redundantes instalados", "La categoría del área clasificada donde se instala"],
+      "respuesta_correcta": 0,
+      "explicacion": "El SIL mide la reducción de riesgo de una función de seguridad concreta, no la calidad de un aparato. Va de SIL 1 a SIL 4 y cada escalón supone un orden de magnitud más de reducción, con su rango asociado de probabilidad de fallo a demanda."
+    },
+    {
+      "nivel": 11,
+      "categoria": "Señales y comunicaciones",
+      "dificultad": "muy alta",
+      "pregunta": "¿Cuál de estas afirmaciones sobre FOUNDATION Fieldbus H1 es correcta?",
+      "opciones": ["Es un bus digital a 31,25 kbit/s que puede ejecutar bloques de control en los propios instrumentos", "Es una variante del 4-20 mA con mayor resolución", "Necesita un par de hilos independiente por cada instrumento", "Solo admite instrumentos de un único fabricante"],
+      "respuesta_correcta": 0,
+      "explicacion": "Su rasgo distintivo es el control distribuido en campo: bloques funcionales como PID pueden residir en el transmisor o el posicionador, de modo que el lazo sigue funcionando aunque el sistema anfitrión caiga. Varios instrumentos comparten un mismo par."
+    },
+    {
+      "nivel": 11,
+      "categoria": "Calibración y metrología",
+      "dificultad": "muy alta",
+      "pregunta": "¿Cuál es la diferencia entre error e incertidumbre de medida?",
+      "opciones": ["El error es la desviación respecto al valor de referencia; la incertidumbre acota la duda que queda sobre el resultado", "Son sinónimos, la incertidumbre es el término moderno del error", "El error se aplica a instrumentos digitales y la incertidumbre a los analógicos", "La incertidumbre es el error dividido entre el span"],
+      "respuesta_correcta": 0,
+      "explicacion": "El error se corrige si se conoce; la incertidumbre no desaparece, solo se cuantifica. Un certificado serio da ambos, y la incertidumbre del patrón debe ser bastante menor que la tolerancia del instrumento, con una relación habitual de 4:1."
+    },
+    {
+      "nivel": 11,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "muy alta",
+      "pregunta": "¿Qué distingue a una válvula de seguridad (PSV) de una válvula de control?",
+      "opciones": ["La PSV es un dispositivo autónomo que abre por la propia presión del proceso, sin señal ni energía externa", "La PSV es más rápida porque su actuador es de doble efecto", "La PSV solo se usa en líquidos y la de control en gases", "La PSV recibe la señal directamente del sistema instrumentado de seguridad"],
+      "respuesta_correcta": 0,
+      "explicacion": "Su fiabilidad viene precisamente de no depender de nada: ni aire, ni electricidad, ni lógica. El resorte tarado abre cuando la presión supera el punto de disparo. Es la última barrera de protección, independiente del SIS y del control básico."
+    },
+    {
+      "nivel": 11,
+      "categoria": "Áreas clasificadas y ATEX",
+      "dificultad": "muy alta",
+      "pregunta": "En el marcado «II 2 G Ex db IIC T4 Gb», ¿qué indica la clase de temperatura T4?",
+      "opciones": ["Que la temperatura superficial máxima del equipo no supera los 135 °C", "Que el equipo trabaja hasta 400 °C de proceso", "Que resiste cuatro ciclos térmicos completos", "Que la temperatura ambiente admisible es de 4 °C como mínimo"],
+      "respuesta_correcta": 0,
+      "explicacion": "Las clases van de T1 (450 °C) a T6 (85 °C), y T4 corresponde a 135 °C. Debe quedar por debajo de la temperatura de autoignición del gas presente: no basta con que el equipo sea Ex, la clase T tiene que ser compatible con la sustancia."
+    },
+    {
+      "nivel": 11,
+      "categoria": "Sensores y medición",
+      "dificultad": "muy alta",
+      "pregunta": "¿Por qué una medida de caudal de vapor necesita compensación por presión y temperatura?",
+      "opciones": ["Porque el elemento primario mide caudal volumétrico y la densidad del vapor varía mucho con ambas", "Porque la presión daña el transmisor si no se corrige", "Porque la temperatura descalibra electrónicamente la placa de orificio", "Porque el vapor cambia de sentido de circulación con la carga"],
+      "respuesta_correcta": 0,
+      "explicacion": "Lo que interesa facturar o balancear es masa, pero una placa de orificio responde a la densidad del momento. Como la densidad del vapor depende fuertemente de presión y temperatura, sin compensar puede haber errores de varios puntos porcentuales."
+    },
+    {
+      "nivel": 11,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "muy alta",
+      "pregunta": "Un caudal por placa de orificio marca en pantalla mucho menos de lo esperado a caudales medios, pero coincide al 100 %. ¿Qué revisarías?",
+      "opciones": ["Que la raíz cuadrada se esté extrayendo dos veces, en el transmisor y en el sistema", "Que la placa esté montada del revés", "Que el transmisor tenga el span demasiado grande", "Que falte el filtro en la línea de impulsión"],
+      "respuesta_correcta": 0,
+      "explicacion": "Es un clásico de puesta en marcha. Si ambos extraen la raíz, la curva se deforma pero los extremos coinciden: al 0 % y al 100 % da igual, y el error máximo aparece en la zona media. La raíz debe extraerse en un único sitio."
+    },
+
+    {
+      "nivel": 12,
+      "categoria": "Seguridad instrumentada",
+      "dificultad": "muy alta",
+      "pregunta": "¿Por qué IEC 61511 exige independencia entre el sistema de control básico (BPCS) y el sistema instrumentado de seguridad (SIS)?",
+      "opciones": ["Para que un mismo fallo no anule a la vez el control y la protección", "Porque el SIS necesita responder más rápido que el BPCS", "Porque el BPCS no admite señales de 4-20 mA", "Porque así lo exige la directiva ATEX para zonas clasificadas"],
+      "respuesta_correcta": 0,
+      "explicacion": "Si el mismo autómata, la misma tarjeta o el mismo transmisor sirven para regular y para proteger, un fallo suyo deja el proceso sin control y sin salvaguarda a la vez. Por eso se separan lógica, sensores y elementos finales."
+    },
+    {
+      "nivel": 12,
+      "categoria": "Control y automatización",
+      "dificultad": "muy alta",
+      "pregunta": "En un control en cascada, ¿qué relación existe entre el lazo maestro y el esclavo?",
+      "opciones": ["La salida del maestro es la consigna del esclavo, que debe ser más rápido", "Ambos actúan sobre la misma válvula de forma alterna", "El esclavo corrige el error que deja el maestro al final del proceso", "El maestro solo actúa cuando el esclavo entra en manual"],
+      "respuesta_correcta": 0,
+      "explicacion": "El esclavo (por ejemplo, caudal de vapor) absorbe rápido las perturbaciones antes de que afecten a la variable lenta que vigila el maestro (por ejemplo, temperatura). La regla práctica es que el interior sea del orden de tres a cinco veces más rápido."
+    },
+    {
+      "nivel": 12,
+      "categoria": "Áreas clasificadas y ATEX",
+      "dificultad": "muy alta",
+      "pregunta": "En los grupos de gas para atmósferas explosivas, ¿qué implica que un equipo esté certificado para IIC?",
+      "opciones": ["Es el grupo más exigente y cubre también IIA y IIB, incluidos hidrógeno y acetileno", "Solo sirve para metano en minería subterránea", "Es el grupo menos exigente, válido solo para propano", "Se refiere a polvos combustibles, no a gases"],
+      "respuesta_correcta": 0,
+      "explicacion": "IIA es el propano, IIB el etileno y IIC el hidrógeno y el acetileno, los de menor energía de ignición. La certificación es acumulativa hacia abajo: un equipo IIC vale para IIB y IIA, pero no al revés. El grupo I queda reservado a minería con grisú."
     },
     {
       "nivel": 12,
       "categoria": "Señales y comunicaciones",
       "dificultad": "muy alta",
-      "pregunta": "¿Cuál de estas afirmaciones sobre FOUNDATION Fieldbus H1 es correcta?",
-      "opciones": [
-        "Es una red exclusivamente inalámbrica sin cableado físico",
-        "Transmite a 31.25 kbit/s y permite control distribuido en el propio instrumento de campo (function blocks)",
-        "Sustituye por completo al protocolo Modbus en todas sus aplicaciones",
-        "Solo puede usarse para instrumentos de temperatura"
-      ],
-      "respuesta_correcta": 1,
-      "explicacion": "FOUNDATION Fieldbus H1 opera a 31.25 kbit/s y permite ejecutar bloques de función (PID, AI, AO) directamente en los dispositivos de campo, habilitando control distribuido."
+      "pregunta": "¿Qué aporta la recomendación NAMUR NE107 a la gestión del mantenimiento?",
+      "opciones": ["Clasifica los diagnósticos del instrumento en cuatro estados normalizados como fallo o mantenimiento requerido", "Define la velocidad de transmisión de los buses de campo", "Establece los rangos de corriente para señalizar avería", "Fija las distancias mínimas entre bandejas de fuerza y señal"],
+      "respuesta_correcta": 0,
+      "explicacion": "NE107 traduce el diagnóstico interno a cuatro categorías con símbolo propio: fallo, comprobación de función, fuera de especificación y mantenimiento requerido. Es la base del mantenimiento predictivo, porque avisa antes de que el instrumento deje de medir."
     },
+    {
+      "nivel": 12,
+      "categoria": "Sensores y medición",
+      "dificultad": "muy alta",
+      "pregunta": "Un caudalímetro Coriolis empieza a dar medidas inestables y alarma de baja densidad. ¿Cuál es la causa habitual?",
+      "opciones": ["Gas arrastrado o cavitación en el fluido, que impide una vibración estable de los tubos", "Que la tubería se haya pintado recientemente", "Un exceso de conductividad del líquido medido", "Que el caudal supere el 50 % del rango"],
+      "respuesta_correcta": 0,
+      "explicacion": "El Coriolis necesita una fase homogénea. Las burbujas desacoplan el fluido del tubo, amortiguan la vibración y hunden la densidad calculada. Se corrige garantizando contrapresión suficiente aguas abajo y evitando puntos altos donde se acumule gas."
+    },
+    {
+      "nivel": 12,
+      "categoria": "Instalación y montaje",
+      "dificultad": "muy alta",
+      "pregunta": "Al calibrar la medida de nivel de un tanque irregular, ¿qué ventaja tiene la calibración húmeda frente a la teórica?",
+      "opciones": ["Recoge la geometría real y las deformaciones del tanque, que el cálculo no contempla", "Es más rápida y no requiere producto", "Evita tener que conocer la densidad del fluido", "Permite prescindir del certificado de trazabilidad"],
+      "respuesta_correcta": 0,
+      "explicacion": "Llenando por incrementos conocidos se obtiene la curva real de volumen frente a altura, incluyendo fondos toriesféricos, abolladuras y elementos internos. Es lenta y cara, pero es lo que se exige cuando el tanque sirve para transacción comercial."
+    },
+    {
+      "nivel": 12,
+      "categoria": "Control y automatización",
+      "dificultad": "muy alta",
+      "pregunta": "¿Por qué un proceso con tiempo muerto dominante es difícil de controlar con un PID convencional?",
+      "opciones": ["Porque el controlador no ve el efecto de su acción hasta pasado ese retardo y tiende a sobreactuar", "Porque el tiempo muerto satura la acción derivativa de inmediato", "Porque obliga a usar siempre válvulas de igual porcentaje", "Porque impide medir la variable de proceso con exactitud"],
+      "respuesta_correcta": 0,
+      "explicacion": "Durante el retardo el error no se corrige, así que el controlador insiste y luego se pasa, generando oscilación. Hay que bajar la ganancia, lo que lo vuelve lento, o recurrir a estructuras con predicción del retardo como el predictor de Smith."
+    },
+
     {
       "nivel": 13,
       "categoria": "Calibración y metrología",
-      "dificultad": "extrema",
-      "pregunta": "En un certificado de calibración trazable, ¿qué concepto describe la cadena ininterrumpida de comparaciones hasta un patrón nacional o internacional?",
-      "opciones": ["Repetibilidad", "Trazabilidad metrológica", "Histéresis", "Deriva (drift)"],
-      "respuesta_correcta": 1,
-      "explicacion": "La trazabilidad metrológica es la propiedad de un resultado de medida por la cual puede relacionarse con una referencia mediante una cadena documentada de calibraciones."
+      "dificultad": "experta",
+      "pregunta": "En un certificado de calibración, ¿qué concepto describe la cadena ininterrumpida de comparaciones hasta un patrón nacional o internacional?",
+      "opciones": ["La trazabilidad metrológica", "La repetibilidad", "La linealidad", "La deriva de cero"],
+      "respuesta_correcta": 0,
+      "explicacion": "La trazabilidad enlaza tu instrumento con el patrón nacional a través de una cadena documentada de comparaciones, cada una con su incertidumbre declarada. Sin ella, un certificado no acredita nada frente a una auditoría o una reclamación."
     },
+    {
+      "nivel": 13,
+      "categoria": "Seguridad instrumentada",
+      "dificultad": "experta",
+      "pregunta": "Para una función de seguridad en modo de baja demanda con SIL 2, ¿en qué rango debe estar la PFDavg?",
+      "opciones": ["Entre 10⁻³ y 10⁻²", "Entre 10⁻² y 10⁻¹", "Entre 10⁻⁵ y 10⁻⁴", "Entre 10⁻¹ y 1"],
+      "respuesta_correcta": 0,
+      "explicacion": "En baja demanda: SIL 1 va de 10⁻² a 10⁻¹, SIL 2 de 10⁻³ a 10⁻², SIL 3 de 10⁻⁴ a 10⁻³ y SIL 4 de 10⁻⁵ a 10⁻⁴. Cada escalón supone un factor diez de reducción de riesgo, y la PFDavg depende directamente del intervalo entre pruebas de prueba."
+    },
+    {
+      "nivel": 13,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "experta",
+      "pregunta": "¿Qué diferencia al fenómeno de «flashing» de la cavitación en una válvula de control?",
+      "opciones": ["En flashing la presión aguas abajo queda por debajo de la de vapor y el fluido sigue en fase gas, erosionando el cuerpo", "En flashing las burbujas implosionan contra el asiento y lo pican", "El flashing solo ocurre con gases y la cavitación solo con líquidos", "El flashing se elimina aumentando el Cv de la válvula"],
+      "respuesta_correcta": 0,
+      "explicacion": "En cavitación la presión se recupera y las burbujas colapsan, dañando la zona del asiento. En flashing no se recupera: la mezcla bifásica continúa por la línea y erosiona el cuerpo y el tramo aguas abajo. No se evita con trim especial, sino con materiales y diseño de línea."
+    },
+    {
+      "nivel": 13,
+      "categoria": "Señales y comunicaciones",
+      "dificultad": "experta",
+      "pregunta": "¿Qué diferencia esencial aporta OPC UA frente al OPC clásico (OPC DA)?",
+      "opciones": ["Es independiente de la plataforma, incorpora seguridad y un modelo de información propio, sin depender de COM/DCOM", "Es una versión más rápida del mismo OPC DA sobre Windows", "Sustituye a los buses de campo dentro de la propia planta", "Solo permite lectura de datos, nunca escritura"],
+      "respuesta_correcta": 0,
+      "explicacion": "OPC DA dependía de COM/DCOM de Windows, lo que complicaba atravesar cortafuegos y asegurarlo. OPC UA define su propia pila, funciona en cualquier sistema, cifra y autentica, y modela semánticamente los datos, no solo su valor."
+    },
+    {
+      "nivel": 13,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "experta",
+      "pregunta": "Un transmisor de presión diferencial montado a la intemperie muestra una deriva que sigue el ciclo día-noche. ¿Qué explica mejor el fenómeno?",
+      "opciones": ["El efecto de la temperatura ambiente sobre el sensor y sobre el fluido de las líneas de impulsión", "Que la alimentación de 24 V varía con la carga de la planta", "Que la señal HART interfiere con la analógica al calentarse", "Que el proceso realmente cambia de presión cada doce horas"],
+      "respuesta_correcta": 0,
+      "explicacion": "Hay dos efectos sumados: la deriva térmica propia del sensor, que el fabricante declara por cada 10 °C, y la dilatación o condensación del fluido de las líneas de impulsión. Se mitiga con protección solar, traceado y líneas cortas y simétricas."
+    },
+    {
+      "nivel": 13,
+      "categoria": "Instalación y montaje",
+      "dificultad": "experta",
+      "pregunta": "En una envolvente antideflagrante Ex d, ¿por qué son críticos los huelgos y la longitud de las juntas de la tapa?",
+      "opciones": ["Porque enfrían los gases de una explosión interna al salir e impiden que inflamen la atmósfera exterior", "Porque garantizan la estanqueidad al agua y al polvo", "Porque permiten disipar el calor de la electrónica interna", "Porque aseguran la continuidad eléctrica de la puesta a tierra"],
+      "respuesta_correcta": 0,
+      "explicacion": "El Ex d no impide la explosión interna: la contiene y obliga a los gases a salir por un camino largo y estrecho que los enfría por debajo de la temperatura de ignición. Por eso no se pueden mecanizar las juntas, ni pintarlas en exceso, ni dejar tornillos sin apretar."
+    },
+    {
+      "nivel": 13,
+      "categoria": "Sensores y medición",
+      "dificultad": "experta",
+      "pregunta": "¿En qué se diferencian un caudalímetro ultrasónico por tiempo de tránsito y uno por efecto Doppler?",
+      "opciones": ["El de tránsito necesita fluido limpio y el Doppler exige partículas o burbujas que reflejen", "El de tránsito mide másico y el Doppler volumétrico", "El Doppler solo funciona en tuberías metálicas", "El de tránsito requiere contacto con el fluido y el Doppler no"],
+      "respuesta_correcta": 0,
+      "explicacion": "El de tiempo de tránsito compara la onda a favor y en contra del flujo, y la suciedad lo estorba. El Doppler necesita justo lo contrario: reflectores en suspensión que devuelvan la onda con desplazamiento de frecuencia. Elegir mal el principio es un error frecuente."
+    },
+
     {
       "nivel": 14,
       "categoria": "Documentación técnica",
-      "dificultad": "extrema",
-      "pregunta": "¿Qué norma internacional define la simbología e identificación de instrumentos usada en los diagramas P&ID (letras como PT, LIC, FIC)?",
-      "opciones": ["ISA-5.1", "IEC 61131-3", "ISO 9001", "NEMA MG-1"],
+      "dificultad": "experta",
+      "pregunta": "¿Qué norma internacional define la simbología e identificación de instrumentos usada en los diagramas P&ID, con letras como PT, LIC o FIC?",
+      "opciones": ["ISA-5.1", "IEC 61131-3", "ISO 9001", "IEC 61508"],
       "respuesta_correcta": 0,
-      "explicacion": "La norma ISA-5.1 ('Instrumentation Symbols and Identification') establece el sistema de letras y símbolos usado universalmente en instrumentación de procesos."
+      "explicacion": "ISA-5.1 (hoy también ANSI/ISA-5.1) fija letras, símbolos y numeración de lazos. IEC 61131-3 normaliza los lenguajes de programación de autómatas, ISO 9001 la gestión de calidad e IEC 61508 la seguridad funcional."
+    },
+    {
+      "nivel": 14,
+      "categoria": "Control y automatización",
+      "dificultad": "experta",
+      "pregunta": "En el método de Ziegler-Nichols en lazo cerrado, ¿qué se determina primero?",
+      "opciones": ["La ganancia crítica y el periodo de oscilación mantenida, con solo acción proporcional", "El tiempo muerto y la constante de tiempo del proceso en manual", "La ganancia estática del elemento final de control", "La banda muerta de la válvula en ambos sentidos"],
+      "respuesta_correcta": 0,
+      "explicacion": "Se anulan integral y derivativa y se sube la proporcional hasta obtener una oscilación sostenida: esa es la ganancia crítica, y su periodo el crítico. De ahí salen los parámetros por tabla. Su inconveniente es llevar el proceso al límite de estabilidad."
+    },
+    {
+      "nivel": 14,
+      "categoria": "Seguridad instrumentada",
+      "dificultad": "experta",
+      "pregunta": "¿Qué relación existe entre las normas IEC 61508 e IEC 61511?",
+      "opciones": ["61508 es la norma madre genérica y 61511 su aplicación al sector de procesos", "61511 sustituyó por completo a 61508 en 2016", "61508 se aplica a válvulas y 61511 a transmisores", "Son normas independientes sin relación entre sí"],
+      "respuesta_correcta": 0,
+      "explicacion": "IEC 61508 es la referencia genérica de seguridad funcional, orientada sobre todo a fabricantes de dispositivos. IEC 61511 la adapta a la industria de procesos y es la que aplica al usuario final que diseña, opera y mantiene sus funciones de seguridad."
+    },
+    {
+      "nivel": 14,
+      "categoria": "Seguridad instrumentada",
+      "dificultad": "experta",
+      "pregunta": "En un lazo de seguridad redundante, ¿qué representa el factor beta?",
+      "opciones": ["La fracción de fallos de causa común que afectan a la vez a los canales redundantes", "El margen de seguridad aplicado al punto de disparo", "La relación entre fallos peligrosos y fallos seguros", "El porcentaje de cobertura del diagnóstico automático"],
+      "respuesta_correcta": 0,
+      "explicacion": "La redundancia solo ayuda si los canales fallan de forma independiente. El factor beta cuantifica la parte que falla junta por una causa compartida: mismo modelo, misma toma de proceso, misma calibración mal hecha. Es lo que suele limitar el SIL alcanzable."
+    },
+    {
+      "nivel": 14,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "experta",
+      "pregunta": "Al cerrar rápido una válvula automática en una línea larga de líquido se oye un fuerte golpe y saltan alarmas de presión. ¿Qué ha ocurrido?",
+      "opciones": ["Golpe de ariete: la inercia de la columna de líquido genera una onda de sobrepresión", "Cavitación en el asiento de la válvula", "Resonancia del posicionador con el actuador", "Saturación del transmisor por exceso de temperatura"],
+      "respuesta_correcta": 0,
+      "explicacion": "Al detener bruscamente la columna, su energía cinética se convierte en una onda de presión que puede multiplicar varias veces la presión nominal y reventar juntas o soportes. Se corrige alargando el tiempo de cierre o instalando amortiguadores."
+    },
+    {
+      "nivel": 14,
+      "categoria": "Calibración y metrología",
+      "dificultad": "experta",
+      "pregunta": "En un certificado, la incertidumbre expandida se declara «con k = 2». ¿Qué significa?",
+      "opciones": ["Que se ha multiplicado la incertidumbre típica por 2, cubriendo el resultado con un 95 % de confianza aproximado", "Que se han hecho dos series de medidas independientes", "Que el patrón usado es dos veces más exacto que el equipo", "Que el resultado debe corregirse dividiendo entre dos"],
+      "respuesta_correcta": 0,
+      "explicacion": "k es el factor de cobertura. Con distribución normal, k = 2 corresponde a un nivel de confianza cercano al 95 %, y k = 3 a más del 99 %. Un certificado sin declarar k deja la incertidumbre sin interpretación posible."
+    },
+    {
+      "nivel": 14,
+      "categoria": "Señales y comunicaciones",
+      "dificultad": "experta",
+      "pregunta": "Al configurar varios transmisores HART en modo multidrop, ¿qué ocurre con la señal analógica?",
+      "opciones": ["Queda fija en 4 mA y toda la medida pasa a transmitirse solo digitalmente", "Se reparte proporcionalmente entre los instrumentos conectados", "Se mantiene activa en el primer instrumento del bus", "Pasa a oscilar entre 4 y 20 mA según el instrumento consultado"],
+      "respuesta_correcta": 0,
+      "explicacion": "En multidrop los instrumentos comparten el par y se identifican por dirección, así que la corriente ya no puede representar la medida: se congela en 4 mA como consumo mínimo. Por eso no se usa en lazos de control ni de seguridad, solo en monitorización."
+    },
+
+    {
+      "nivel": 15,
+      "categoria": "Seguridad instrumentada",
+      "dificultad": "experta",
+      "pregunta": "En las arquitecturas de votación de sistemas instrumentados de seguridad, ¿qué significa una configuración «2oo3» (2 de 3)?",
+      "opciones": ["Hacen falta dos de los tres canales para disparar, tolerando un fallo sin perder seguridad ni disponibilidad", "Se instalan tres sensores y solo dos están conectados", "El disparo requiere que los tres canales coincidan", "Dos canales miden y el tercero solo registra"],
+      "respuesta_correcta": 0,
+      "explicacion": "Es el compromiso clásico: al exigir dos coincidencias, un canal averiado ni provoca disparos espurios ni impide la actuación. Da alta seguridad y alta disponibilidad a la vez, a cambio de triplicar sensores y complicar la lógica."
     },
     {
       "nivel": 15,
       "categoria": "Seguridad instrumentada",
-      "dificultad": "máxima",
-      "pregunta": "En arquitecturas de votación de sistemas instrumentados de seguridad, ¿qué significa una configuración '2oo3' (2 de 3)?",
-      "opciones": [
-        "Se necesitan 2 de los 3 canales sensores de acuerdo para que el sistema actúe, mejorando fiabilidad y reduciendo disparos espurios",
-        "Solo 2 de los 3 lazos de control están activos en todo momento por ahorro energético",
-        "El sistema usa 2 PLC de los 3 disponibles en modo espera fría",
-        "Se requiere que los 3 canales fallen simultáneamente para que el sistema dispare"
-      ],
+      "dificultad": "experta",
+      "pregunta": "¿Qué es el Process Safety Time y por qué condiciona el diseño del SIS?",
+      "opciones": ["El tiempo desde que se inicia la desviación hasta que se produce el evento peligroso; el lazo debe actuar bastante antes", "El tiempo máximo que puede permanecer un bypass activo", "El intervalo entre dos pruebas de prueba consecutivas", "El tiempo que tarda el operador en reconocer una alarma"],
       "respuesta_correcta": 0,
-      "explicacion": "Una votación 2oo3 requiere que al menos 2 de 3 canales redundantes coincidan para activar la acción de seguridad, equilibrando disponibilidad y seguridad (reduce tanto fallos peligrosos como disparos espurios)."
+      "explicacion": "Marca el presupuesto temporal total. La suma de tiempo de sensor, ciclo de la lógica y cierre del elemento final debe caber holgadamente dentro de él, con un criterio habitual de no superar la mitad. Un SIL correcto que llega tarde no protege."
+    },
+    {
+      "nivel": 15,
+      "categoria": "Seguridad instrumentada",
+      "dificultad": "experta",
+      "pregunta": "¿Qué expresa la fracción de fallos seguros (SFF) de un dispositivo?",
+      "opciones": ["La proporción de fallos que son seguros o peligrosos pero detectados, sobre el total de fallos", "El porcentaje de dispositivos que superan la prueba de fábrica", "La relación entre el tiempo en servicio y el tiempo total", "La fracción del rango de medida considerada segura"],
+      "respuesta_correcta": 0,
+      "explicacion": "Lo que de verdad importa es el fallo peligroso no detectado, porque deja la protección inservible sin avisar. La SFF mide cuánta parte del total queda fuera de esa categoría, y junto con la tolerancia a fallos de hardware acota el SIL alcanzable."
+    },
+    {
+      "nivel": 15,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "experta",
+      "pregunta": "¿Qué limitación tiene la prueba de carrera parcial (PST) de una válvula de seguridad?",
+      "opciones": ["Detecta el bloqueo del vástago, pero no garantiza el cierre estanco ni la carrera completa", "Solo puede hacerse con la planta parada", "Invalida la certificación SIL del lazo mientras se ejecuta", "Sustituye por completo a la prueba de prueba periódica"],
+      "respuesta_correcta": 0,
+      "explicacion": "La PST mueve la válvula un 10-20 % con el proceso en marcha y descubre a tiempo el modo de fallo más común, el agarrotamiento. Pero no dice nada de la estanqueidad ni del tramo final del recorrido, así que alarga el intervalo de la prueba completa sin eliminarla."
+    },
+    {
+      "nivel": 15,
+      "categoria": "Control y automatización",
+      "dificultad": "experta",
+      "pregunta": "¿Qué se entiende por característica instalada de una válvula de control?",
+      "opciones": ["La relación real entre apertura y caudal una vez montada, deformada por la pérdida de carga del sistema", "La característica grabada por el fabricante en la placa del cuerpo", "La curva obtenida en banco con presión diferencial constante", "La respuesta del posicionador a la señal de 4-20 mA"],
+      "respuesta_correcta": 0,
+      "explicacion": "La característica inherente se mide con diferencial constante, pero en la planta la caída disponible en la válvula baja al aumentar el caudal. El resultado es que una válvula lineal se aplana y una de igual porcentaje tiende a lineal. Lo que ve el controlador es la instalada."
+    },
+    {
+      "nivel": 15,
+      "categoria": "Calibración y metrología",
+      "dificultad": "experta",
+      "pregunta": "¿Qué consecuencia tiene alargar el intervalo entre pruebas de prueba de una función de seguridad?",
+      "opciones": ["Aumenta la PFDavg y puede hacer que la función deje de cumplir su SIL", "No afecta al SIL, que solo depende del hardware instalado", "Reduce la PFDavg porque se manipula menos el lazo", "Obliga a recalificar el grupo de gas del área"],
+      "respuesta_correcta": 0,
+      "explicacion": "Los fallos peligrosos no detectados solo se descubren en la prueba de prueba, así que cuanto más se espacia, más tiempo pasa el lazo potencialmente inservible. La PFDavg crece de forma prácticamente proporcional al intervalo, y el SIL declarado deja de sostenerse."
+    },
+    {
+      "nivel": 15,
+      "categoria": "Diagnóstico y averías",
+      "dificultad": "experta",
+      "pregunta": "Un lazo crítico de nivel dispara de forma espuria cada pocas semanas, siempre tras una parada de bombas. ¿Qué investigarías primero?",
+      "opciones": ["Que el transitorio hidráulico esté haciendo oscilar la superficie y superar el umbral sin filtrado ni temporización", "Que el transmisor haya perdido su certificado de trazabilidad", "Que el grupo de gas del área esté mal clasificado", "Que la placa de orificio esté erosionada"],
+      "respuesta_correcta": 0,
+      "explicacion": "Un disparo repetible y ligado siempre al mismo evento apunta al proceso, no al instrumento. El oleaje o el golpe de ariete al parar bombas hacen picos reales de nivel. Se resuelve con tranquilizador, amortiguación o un retardo de confirmación, nunca subiendo el umbral sin analizarlo."
     }
   ]
 }

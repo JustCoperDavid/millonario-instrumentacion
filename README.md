@@ -18,7 +18,7 @@ npm start
 Abre **http://localhost:3000**.
 
 ```bash
-npm test    # 16 pruebas de humo
+npm test    # 26 pruebas de humo
 ```
 
 ## Desplegar en Vercel
@@ -43,8 +43,10 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 15 preguntas de dificultad creciente, de 100 € a 1.000.000 €. Dos puntos seguros (niveles 5 y 10) que garantizan premio. Tres comodines: 50:50, público y llamada a un experto. Puedes retirarte cuando quieras conservando lo ganado.
 
+Cada partida **sortea sus 15 preguntas** de un banco de 105 (7 candidatas por nivel) y **baraja las opciones**, así que la respuesta correcta no cae siempre en la misma letra y no hay dos partidas iguales.
+
 Al fallar se muestra la explicación técnica de la respuesta correcta.
 
 ## Añadir preguntas
 
-Edita `data/preguntas.json` (ver formato en [`CLAUDE.md`](./CLAUDE.md#formato-de-una-pregunta)) y ejecuta `npm test` para validar.
+Edita `data/preguntas.json` (ver formato en [`CLAUDE.md`](./CLAUDE.md#formato-de-una-pregunta)) y ejecuta `npm test` para validar. Basta con añadir objetos al array indicando su `nivel`: el sorteo las recoge automáticamente, sin tocar código.

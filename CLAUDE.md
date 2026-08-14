@@ -16,7 +16,8 @@ Juego de preguntas y respuestas con la mecánica de *¿Quién quiere ser millona
 
 ### Mecánica
 
-- **15 preguntas** de dificultad creciente, una por nivel.
+- **15 preguntas** de dificultad creciente, una por nivel, **sorteadas en cada partida** de un banco de 105 (7 candidatas por nivel).
+- **Las opciones se barajan** en cada partida: la respuesta correcta no cae siempre en la misma letra.
 - **Escalera de premios** de 100 € a 1.000.000 €.
 - **2 puntos seguros:** nivel 5 (1.000 €) y nivel 10 (32.000 €). Si fallas después de superarlos, te llevas ese importe garantizado.
 - **3 comodines**, uno por partida:
@@ -34,7 +35,7 @@ Juego de preguntas y respuestas con la mecánica de *¿Quién quiere ser millona
 |---|---|---|
 | Frontend | HTML + CSS + JS puro | Sin frameworks ni build step, deliberadamente |
 | Backend | Node.js + Express | Se ejecuta como función serverless en Vercel |
-| Contenido | JSON estático | `data/preguntas.json`, viaja en el bundle |
+| Contenido | JSON estático | `data/preguntas.json`, 105 preguntas, viaja en el bundle |
 | Sesión de partida | Token firmado HMAC-SHA256 | **Sin base de datos** |
 | Ranking | Turso (libSQL) *opcional* | Con fallback a memoria + localStorage |
 | Hosting | Vercel (plan Hobby) | Despliegue automático desde GitHub |
@@ -55,6 +56,28 @@ token = base64url(JSON del estado) + "." + HMAC-SHA256(payload, GAME_SECRET)
 
 **Limitación conocida y aceptada:** al no haber estado en servidor, un jugador podría guardar un token antiguo y reutilizarlo para repetir una pregunta fallada o volver a gastar un comodín (*replay*). Para un juego de repaso técnico se considera asumible. Si algún día importa (por ejemplo, un ranking global competitivo), la solución es guardar en Turso un identificador de partida con un contador de paso y validarlo en cada petición.
 
+### Decisión de arquitectura clave: cómo se sortea la pregunta sin guardar nada
+
+Cada nivel tiene **7 preguntas candidatas** y las 4 opciones se barajan. Eso plantea un problema: el sorteo tiene que ser **estable durante toda la partida** (si el 50:50 elimina dos opciones y luego el barajado cambiara, señalaría las equivocadas) pero **no puede guardarse en servidor**, porque no hay estado.
+
+La opción evidente sería meter en el token qué pregunta ha tocado y cómo se barajó. **Es justo lo que no se hace**, y el motivo es que `data/preguntas.json` está en un repositorio público: cualquiera podría leer su propio token, cruzarlo con el JSON de GitHub y sacar la respuesta.
+
+La solución adoptada (`server/seleccion.js`): el token lleva solo una **semilla aleatoria** de 12 caracteres, y de ella se derivan la pregunta y el orden con la clave privada del servidor.
+
+```
+bytes  = HMAC-SHA256("<semilla>:<nivel>", GAME_SECRET)
+pregunta   = candidatas[ bytes[0..3] % 7 ]
+orden      = PERMUTACIONES[ bytes[4..7] % 24 ]
+```
+
+- **Estable:** misma semilla y mismo nivel dan siempre el mismo resultado, en cualquier petición.
+- **Impredecible:** sin `GAME_SECRET` no se puede reproducir la derivación, así que leer el token no revela nada aunque se tenga el banco delante.
+- **No engorda el token:** la semilla ocupa lo mismo decida lo que decida.
+
+`preguntaDeNivel()` devuelve la pregunta con las opciones ya barajadas y `respuesta_correcta` **reapuntada a su nueva posición**. Así, todo lo que hay aguas abajo (comprobar la respuesta, los tres comodines) sigue trabajando con la posición que realmente ve el jugador y no necesita saber nada del barajado.
+
+> ⚠️ Esto ata el contenido de las partidas a `GAME_SECRET`: al rotar el secreto, además de invalidar los tokens en curso, cambia qué pregunta le tocaría a una semilla dada. Es irrelevante en la práctica, pero conviene saberlo.
+
 ### Estructura de carpetas
 
 ```
@@ -64,13 +87,14 @@ millonario-instrumentacion/
 ├── vercel.json                # Rewrites de /api/* y cabeceras de PWA
 ├── package.json
 ├── data/
-│   └── preguntas.json         # BANCO DE PREGUNTAS — fuente de verdad del contenido
+│   └── preguntas.json         # BANCO DE PREGUNTAS — fuente de verdad del contenido (105)
 ├── api/
 │   └── index.js               # Entrypoint serverless de Vercel (envuelve server/app.js)
 ├── server/
 │   ├── app.js                 # App Express SIN listen() — reutilizable local y serverless
 │   ├── index.js               # Entrypoint local (hace listen)
-│   ├── questions.js           # Carga del JSON + sanitizado (quita la respuesta correcta)
+│   ├── questions.js           # Carga del JSON, índice por nivel + sanitizado
+│   ├── seleccion.js           # Sorteo de pregunta y barajado de opciones desde la semilla
 │   ├── session.js             # Tokens firmados HMAC — el corazón del estado sin BD
 │   ├── prizeLadder.js         # Escalera de premios y puntos seguros
 │   ├── rankingStore.js        # Adaptador: Turso si hay env vars, si no memoria
@@ -87,7 +111,7 @@ millonario-instrumentacion/
 ├── scripts/
 │   └── generar-iconos.js      # Regenera los iconos PWA (npm run icons)
 └── test/
-    └── smoke.test.js          # 16 pruebas de humo, sin dependencias externas
+    └── smoke.test.js          # 26 pruebas de humo, sin dependencias externas
 ```
 
 ---
@@ -97,7 +121,7 @@ millonario-instrumentacion/
 ```bash
 npm install     # instalar dependencias
 npm start       # servidor local en http://localhost:3000
-npm test        # 16 pruebas de humo (deben pasar TODAS antes de commitear)
+npm test        # 26 pruebas de humo (deben pasar TODAS antes de commitear)
 npm run icons   # regenerar iconos PWA (requiere: npm i -D sharp)
 ```
 
@@ -107,7 +131,8 @@ npm run icons   # regenerar iconos PWA (requiere: npm i -D sharp)
 2. **La respuesta correcta nunca puede llegar al cliente.** Cualquier endpoint nuevo debe pasar por `sanitizeQuestion()`. Hay un test que lo verifica.
 3. **Sin frameworks de frontend ni build step.** Es una decisión deliberada: el proyecto debe poder abrirse y entenderse leyendo tres archivos. No introducir React/Vue/Tailwind sin discutirlo antes.
 4. **Nada de estado en memoria del servidor para la partida.** Rompería el despliegue serverless. El estado va en el token.
-5. **El contenido se edita solo en `data/preguntas.json`.** No hardcodear preguntas en el código.
+5. **El contenido se edita solo en `data/preguntas.json`.** No hardcodear preguntas en el código. Para ampliar el banco basta con añadir objetos al array: el sorteo las recoge solo, sin tocar una línea de código.
+   - **No coloques la respuesta correcta pensando en la posición.** Da igual el índice que pongas: las opciones se barajan en cada partida. En el banco actual casi todas están en el índice 0 y el juego las reparte al 25 % por letra.
 6. **Actualizar este archivo en el mismo commit** que el cambio, incluyendo una línea en el [Registro de cambios](#registro-de-cambios).
 7. **Español** en interfaz, comentarios, commits y documentación.
 
@@ -126,13 +151,16 @@ npm run icons   # regenerar iconos PWA (requiere: npm i -D sharp)
 }
 ```
 
-- `respuesta_correcta` es el **índice 0-3** dentro de `opciones`, no la letra.
+- `respuesta_correcta` es el **índice 0-3** dentro de `opciones`, no la letra. Es la posición **en el JSON**, no la que verá el jugador: el barajado la recoloca en cada partida.
 - `explicacion` es **obligatoria**: es el valor didáctico del juego y hay un test que exige más de 10 caracteres.
-- `nivel` debe ser único; hay un test que detecta duplicados.
+- `nivel` **se repite a propósito**: hay 7 preguntas por nivel y el juego sortea una. Hay un test que exige al menos 2 por nivel para que el sorteo tenga sentido.
+- Las 4 `opciones` deben ser **distintas entre sí** y el enunciado no puede estar duplicado en el banco; hay tests para ambas cosas.
 
 ### Categorías en uso
 
-`Sensores y medición` · `Señales y comunicaciones` · `Control y automatización` · `Válvulas y actuadores` · `Seguridad instrumentada` · `Calibración y metrología` · `Documentación técnica`
+`Sensores y medición` · `Señales y comunicaciones` · `Control y automatización` · `Válvulas y actuadores` · `Seguridad instrumentada` · `Calibración y metrología` · `Documentación técnica` · `Instalación y montaje` · `Diagnóstico y averías` · `Áreas clasificadas y ATEX`
+
+Las tres últimas se añadieron para dar cabida a **situaciones reales de campo**: montaje y puesta en marcha, diagnóstico de averías y trabajo en zona clasificada.
 
 ---
 
@@ -210,22 +238,23 @@ Al cambiar archivos del *app shell*, **subir la versión de la constante `CACHE`
 
 ## 7. Estado actual
 
-**Versión 2.0.0** — Funcional y **desplegada en producción**: https://millonario-instrumentacion.vercel.app
+**Versión 2.1.0** — Funcional y **desplegada en producción**: https://millonario-instrumentacion.vercel.app
 
 ✅ Implementado:
 
-- 15 preguntas cubriendo las 7 categorías
+- **105 preguntas** (7 por nivel) cubriendo 10 categorías, con fuerte peso de situaciones de campo
+- **Sorteo de pregunta y barajado de opciones** en cada partida, derivados de una semilla firmada
 - Mecánica completa: niveles, puntos seguros, 3 comodines, retirada
 - Estado de partida sin BD mediante token firmado
 - Partida guardada en el dispositivo («Continuar partida guardada»)
 - Ranking local, con ranking global opcional vía Turso
 - PWA instalable, responsive de 320 px a escritorio
-- 16 pruebas de humo en verde
+- 26 pruebas de humo en verde
 
 ⏳ Pendiente / ideas:
 
-1. **Ampliar el banco a 100+ preguntas** y sortear cuál sale en cada nivel, para que las partidas no se repitan. *Es la mejora de mayor impacto.*
-2. Añadir categorías: analizadores de proceso, ATEX, Ethernet/IP, OPC-UA, lazos de seguridad.
+1. Seguir ampliando el banco. Con 7 preguntas por nivel ya hay ~4,75 × 10¹² combinaciones, pero **más candidatas por nivel reducen la repetición percibida** en jugadores habituales.
+2. Añadir categorías todavía sin cubrir: analizadores de proceso en línea, Ethernet/IP y PROFINET, y redes industriales de planta.
 3. Imágenes y esquemas en las preguntas (símbolos P&ID, fotos de instrumentos).
 4. Modo contrarreloj y modo repaso por categoría.
 5. Sonidos y música de tensión.
@@ -237,6 +266,21 @@ Al cambiar archivos del *app shell*, **subir la versión de la constante `CACHE`
 ## Registro de cambios
 
 > Añadir una entrada por cada modificación relevante. Lo más reciente arriba.
+
+### 2.1.0 — 14/08/2026 — Banco de 105 preguntas, sorteo y barajado de opciones
+
+Motivo: con 15 preguntas fijas y las opciones siempre en el mismo orden, jugar dos veces bastaba para memorizar la secuencia de letras y ganar el millón sin leer los enunciados.
+
+- **Banco ampliado de 15 a 105 preguntas**, 7 por nivel, todas con explicación didáctica.
+- **Enfoque en trabajo de campo**: diagnóstico de lazos (0 mA, NAMUR NE43, ruido de variadores), montaje (sifones de vapor, manifolds, termopozos, líneas de impulsión), puesta en marcha (*loop check*, doble raíz cuadrada) y trabajo en zona clasificada.
+- **Tres categorías nuevas**: `Instalación y montaje`, `Diagnóstico y averías` y `Áreas clasificadas y ATEX`.
+- **Añadido `server/seleccion.js`**: sortea la pregunta de cada nivel y baraja las 4 opciones a partir de una semilla, derivando con HMAC y `GAME_SECRET`. Ver §2.
+- **`server/session.js`**: el estado incorpora `seed` y expone `derivar()`. Estado ahora `v: 2`.
+- **`server/questions.js`**: índice de preguntas por nivel; `TOTAL_NIVELES` pasa a contar niveles distintos, no preguntas.
+- **`server/routes/game.js`**: todas las rutas usan la misma pregunta derivada, de modo que los comodines y la corrección coinciden con lo que ve el jugador.
+- **Sin cambios en el cliente**: `public/js/game.js` ya renderizaba las opciones en el orden recibido, así que no hace falta subir la versión de `CACHE` en `sw.js`.
+- **Pruebas de 16 a 26.** Las que asumían respuesta fija por nivel ahora derivan la correcta desde la semilla del token. Nuevas: variación de la posición correcta, variación de pregunta entre partidas, estabilidad dentro de una partida, integridad del barajado, cobertura del sorteo y validación del banco completo.
+- **Medido sobre 20.000 partidas:** la correcta cae en A/B/C/D un 25,1 / 24,9 / 24,9 / 25,1 %, y las 7 candidatas de cada nivel salen ~14,3 % cada una.
 
 ### 14/08/2026 — Publicación en GitHub y despliegue en producción
 
