@@ -1,0 +1,33 @@
+{
+  "name": "Millonario de Instrumentación Industrial",
+  "short_name": "Millonario INS",
+  "description": "Juego de preguntas tipo '¿Quién quiere ser millonario?' sobre instrumentación industrial: sensores, control, comunicaciones y seguridad instrumentada.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050b24",
+  "theme_color": "#050b24",
+  "lang": "es",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "millonario-instrumentacion",
+  "version": "2.0.0",
+  "description": "Juego tipo '¿Quién quiere ser millonario?' sobre instrumentación industrial. PWA desplegable en Vercel.",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node test/smoke.test.js",
+    "icons": "node scripts/generar-iconos.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

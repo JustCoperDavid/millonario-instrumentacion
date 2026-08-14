@@ -1,0 +1,11 @@
+node_modules/
+.vercel
+.env
+.env.local
+*.log
+.DS_Store
+
+# Restos de la versión 1.x con SQLite local
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

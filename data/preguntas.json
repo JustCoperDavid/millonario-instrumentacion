@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "juego": "¿Quién Quiere Ser Millonario? - Edición Instrumentación Industrial",
+  "escalera_premios": [
+    "100€", "200€", "300€", "500€", "1.000€",
+    "2.000€", "4.000€", "8.000€", "16.000€", "32.000€",
+    "64.000€", "125.000€", "250.000€", "500.000€", "1.000.000€"
+  ],
+  "niveles_seguros": [5, 10],
+  "preguntas": [
+    {
+      "nivel": 1,
+      "categoria": "Sensores y medición",
+      "dificultad": "muy fácil",
+      "pregunta": "¿Qué magnitud física mide principalmente un termopar?",
+      "opciones": ["Presión", "Temperatura", "Caudal", "Nivel"],
+      "respuesta_correcta": 1,
+      "explicacion": "Un termopar genera una fem (efecto Seebeck) proporcional a la diferencia de temperatura entre su unión caliente y fría."
+    },
+    {
+      "nivel": 2,
+      "categoria": "Señales y comunicaciones",
+      "dificultad": "fácil",
+      "pregunta": "¿Cuál es el rango estándar de la señal analógica de corriente más usada en instrumentación industrial?",
+      "opciones": ["0-5 V", "4-20 mA", "1-10 V", "10-50 mA"],
+      "respuesta_correcta": 1,
+      "explicacion": "4-20 mA es el estándar de facto para transmisión analógica de señales de proceso, con 4 mA como 'vivo cero' para detectar fallos de lazo."
+    },
+    {
+      "nivel": 3,
+      "categoria": "Sensores y medición",
+      "dificultad": "fácil",
+      "pregunta": "¿Qué instrumento se utiliza típicamente para medir la presión en una tubería de proceso?",
+      "opciones": ["Termopar", "Manómetro / transmisor de presión", "Rotámetro", "Higrómetro"],
+      "respuesta_correcta": 1,
+      "explicacion": "El manómetro (medición local) y el transmisor de presión (medición remota, 4-20 mA) son los instrumentos habituales para presión."
+    },
+    {
+      "nivel": 4,
+      "categoria": "Sensores y medición",
+      "dificultad": "fácil-media",
+      "pregunta": "¿Cuál de los siguientes es un elemento primario clásico para medir caudal por presión diferencial?",
+      "opciones": ["Placa orificio", "Termorresistencia Pt100", "Célula de carga", "Encoder óptico"],
+      "respuesta_correcta": 0,
+      "explicacion": "La placa orificio genera una caída de presión proporcional al cuadrado del caudal, principio usado desde hace más de un siglo."
+    },
+    {
+      "nivel": 5,
+      "categoria": "Control y automatización",
+      "dificultad": "media",
+      "pregunta": "¿Qué significan las siglas PLC?",
+      "opciones": [
+        "Programmable Logic Controller (Controlador Lógico Programable)",
+        "Process Level Calibrator",
+        "Pressure Loop Circuit",
+        "Primary Line Connector"
+      ],
+      "respuesta_correcta": 0,
+      "explicacion": "El PLC es un controlador industrial programable usado para automatizar procesos lógicos y secuenciales.",
+      "punto_seguro": true
+    },
+    {
+      "nivel": 6,
+      "categoria": "Documentación técnica",
+      "dificultad": "media",
+      "pregunta": "En un diagrama P&ID, ¿qué representa habitualmente un círculo con dos letras dentro conectado por una línea a un instrumento de campo?",
+      "opciones": [
+        "Una válvula manual",
+        "Un instrumento o función de control (según simbología ISA)",
+        "Una bomba centrífuga",
+        "Un intercambiador de calor"
+      ],
+      "respuesta_correcta": 1,
+      "explicacion": "En la simbología ISA-5.1, los círculos (burbujas) representan instrumentos o funciones, identificados por letras (ej. PT = Pressure Transmitter)."
+    },
+    {
+      "nivel": 7,
+      "categoria": "Control y automatización",
+      "dificultad": "media-alta",
+      "pregunta": "En un controlador PID, ¿qué acción corrige el error acumulado a lo largo del tiempo (elimina el error en estado estacionario)?",
+      "opciones": ["La acción Proporcional (P)", "La acción Integral (I)", "La acción Derivativa (D)", "El filtro de ruido"],
+      "respuesta_correcta": 1,
+      "explicacion": "La acción integral acumula el error en el tiempo y actúa para eliminar el error residual en régimen permanente (offset)."
+    },
+    {
+      "nivel": 8,
+      "categoria": "Sensores y medición",
+      "dificultad": "alta",
+      "pregunta": "¿Qué característica define a una RTD Pt100 frente a un termopar tipo K?",
+      "opciones": [
+        "Genera directamente una señal de 4-20 mA sin transmisor",
+        "Su resistencia varía de forma muy estable y lineal con la temperatura, típicamente 100 Ω a 0°C",
+        "Mide temperaturas más altas que cualquier termopar",
+        "No requiere corriente de excitación"
+      ],
+      "respuesta_correcta": 1,
+      "explicacion": "La Pt100 es una termorresistencia de platino con 100 Ω a 0°C, muy estable y lineal, aunque con rango de temperatura menor que muchos termopares."
+    },
+    {
+      "nivel": 9,
+      "categoria": "Señales y comunicaciones",
+      "dificultad": "alta",
+      "pregunta": "¿Qué caracteriza al protocolo HART frente a una señal 4-20 mA pura?",
+      "opciones": [
+        "Sustituye completamente la señal analógica por una digital de alta velocidad",
+        "Superpone una señal digital modulada en frecuencia (FSK) sobre la señal analógica 4-20 mA existente",
+        "Solo funciona en redes inalámbricas",
+        "Requiere fibra óptica obligatoriamente"
+      ],
+      "respuesta_correcta": 1,
+      "explicacion": "HART (Highway Addressable Remote Transducer) superpone datos digitales FSK sobre la corriente 4-20 mA, permitiendo diagnóstico y configuración sin perder la señal analógica."
+    },
+    {
+      "nivel": 10,
+      "categoria": "Válvulas y actuadores",
+      "dificultad": "alta",
+      "pregunta": "Una válvula de control especificada como 'Fail Close' (FC) o 'aire para abrir' (AO), ¿qué posición adopta ante una pérdida total de aire de instrumentos?",
+      "opciones": ["Se queda en la última posición", "Se cierra completamente", "Se abre completamente", "Oscila de forma aleatoria"],
+      "respuesta_correcta": 1,
+      "explicacion": "En una válvula 'aire para abrir' (Fail Close), la pérdida de aire hace que el resorte del actuador la cierre, garantizando una posición segura predefinida.",
+      "punto_seguro": true
+    },
+    {
+      "nivel": 11,
+      "categoria": "Seguridad instrumentada",
+      "dificultad": "muy alta",
+      "pregunta": "¿Qué representa el SIL (Safety Integrity Level) de un Sistema Instrumentado de Seguridad (SIS)?",
+      "opciones": [
+        "El número de sensores redundantes instalados",
+        "El nivel de precisión de calibración exigido",
+        "El nivel de reducción de riesgo requerido, definido según normas como IEC 61508/61511",
+        "La velocidad máxima de escaneo del PLC de seguridad"
+      ],
+      "respuesta_correcta": 2,
+      "explicacion": "El SIL (1 a 4) cuantifica el nivel de reducción de riesgo/fiabilidad que debe cumplir una función instrumentada de seguridad, según IEC 61508/61511."
+    },
+    {
+      "nivel": 12,
+      "categoria": "Señales y comunicaciones",
+      "dificultad": "muy alta",
+      "pregunta": "¿Cuál de estas afirmaciones sobre FOUNDATION Fieldbus H1 es correcta?",
+      "opciones": [
+        "Es una red exclusivamente inalámbrica sin cableado físico",
+        "Transmite a 31.25 kbit/s y permite control distribuido en el propio instrumento de campo (function blocks)",
+        "Sustituye por completo al protocolo Modbus en todas sus aplicaciones",
+        "Solo puede usarse para instrumentos de temperatura"
+      ],
+      "respuesta_correcta": 1,
+      "explicacion": "FOUNDATION Fieldbus H1 opera a 31.25 kbit/s y permite ejecutar bloques de función (PID, AI, AO) directamente en los dispositivos de campo, habilitando control distribuido."
+    },
+    {
+      "nivel": 13,
+      "categoria": "Calibración y metrología",
+      "dificultad": "extrema",
+      "pregunta": "En un certificado de calibración trazable, ¿qué concepto describe la cadena ininterrumpida de comparaciones hasta un patrón nacional o internacional?",
+      "opciones": ["Repetibilidad", "Trazabilidad metrológica", "Histéresis", "Deriva (drift)"],
+      "respuesta_correcta": 1,
+      "explicacion": "La trazabilidad metrológica es la propiedad de un resultado de medida por la cual puede relacionarse con una referencia mediante una cadena documentada de calibraciones."
+    },
+    {
+      "nivel": 14,
+      "categoria": "Documentación técnica",
+      "dificultad": "extrema",
+      "pregunta": "¿Qué norma internacional define la simbología e identificación de instrumentos usada en los diagramas P&ID (letras como PT, LIC, FIC)?",
+      "opciones": ["ISA-5.1", "IEC 61131-3", "ISO 9001", "NEMA MG-1"],
+      "respuesta_correcta": 0,
+      "explicacion": "La norma ISA-5.1 ('Instrumentation Symbols and Identification') establece el sistema de letras y símbolos usado universalmente en instrumentación de procesos."
+    },
+    {
+      "nivel": 15,
+      "categoria": "Seguridad instrumentada",
+      "dificultad": "máxima",
+      "pregunta": "En arquitecturas de votación de sistemas instrumentados de seguridad, ¿qué significa una configuración '2oo3' (2 de 3)?",
+      "opciones": [
+        "Se necesitan 2 de los 3 canales sensores de acuerdo para que el sistema actúe, mejorando fiabilidad y reduciendo disparos espurios",
+        "Solo 2 de los 3 lazos de control están activos en todo momento por ahorro energético",
+        "El sistema usa 2 PLC de los 3 disponibles en modo espera fría",
+        "Se requiere que los 3 canales fallen simultáneamente para que el sistema dispare"
+      ],
+      "respuesta_correcta": 0,
+      "explicacion": "Una votación 2oo3 requiere que al menos 2 de 3 canales redundantes coincidan para activar la acción de seguridad, equilibrando disponibilidad y seguridad (reduce tanto fallos peligrosos como disparos espurios)."
+    }
+  ]
+}

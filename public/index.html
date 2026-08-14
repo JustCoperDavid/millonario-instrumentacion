@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>Millonario de Instrumentación Industrial</title>
+
+<meta name="description" content="Juego de preguntas tipo '¿Quién quiere ser millonario?' sobre instrumentación industrial: sensores, control, comunicaciones y seguridad instrumentada.">
+<meta name="theme-color" content="#050b24">
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png">
+
+<!-- iOS: permite instalar en pantalla de inicio y abrir a pantalla completa -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Millonario INS">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- PANTALLA DE INICIO -->
+  <section id="screen-start" class="screen active">
+    <div class="start-box">
+      <h1>¿Quién Quiere Ser <span class="gold">Millonario</span>?</h1>
+      <h2>Edición Instrumentación Industrial</h2>
+      <p class="tagline">Sensores · Control · Comunicaciones · Seguridad Instrumentada</p>
+      <form id="form-start">
+        <input type="text" id="input-nombre" placeholder="Tu nombre" maxlength="40" required autocomplete="off">
+        <button type="submit" class="btn btn-primary">Comenzar partida</button>
+      </form>
+      <button id="btn-continuar" class="btn btn-secondary hidden">Continuar partida guardada</button>
+      <button id="btn-ver-ranking" class="btn btn-secondary">Ver ranking</button>
+      <p id="install-hint" class="install-hint hidden">
+        💡 Puedes instalar el juego en tu móvil: <span id="install-text"></span>
+      </p>
+      <button id="btn-instalar" class="btn btn-install hidden">📲 Instalar app</button>
+    </div>
+  </section>
+
+  <!-- PANTALLA DE RANKING -->
+  <section id="screen-ranking" class="screen">
+    <div class="ranking-box">
+      <h2>🏆 Mejores puntuaciones</h2>
+      <p id="ranking-scope" class="ranking-scope"></p>
+      <div class="tabla-wrap">
+        <table id="tabla-ranking">
+          <thead>
+            <tr><th>#</th><th>Jugador</th><th>Premio</th><th>Resultado</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button id="btn-volver-inicio" class="btn btn-secondary">Volver</button>
+    </div>
+  </section>
+
+  <!-- PANTALLA DE JUEGO -->
+  <section id="screen-game" class="screen">
+    <header class="game-header">
+      <div class="jugador-info">
+        <span id="jugador-nombre"></span>
+        <span id="nivel-actual" class="nivel-chip"></span>
+      </div>
+      <div class="jokers">
+        <button class="joker-btn" id="joker-fifty" title="50:50 — Elimina dos respuestas incorrectas">50:50</button>
+        <button class="joker-btn" id="joker-public" title="Pregunta al público">👥</button>
+        <button class="joker-btn" id="joker-phone" title="Llamada a un experto">📞</button>
+      </div>
+      <div class="header-acciones">
+        <button id="btn-toggle-ladder" class="btn btn-mini" title="Ver escalera de premios">💰</button>
+        <button id="btn-quit" class="btn btn-quit">Retirarse</button>
+      </div>
+    </header>
+
+    <div class="game-body">
+      <main class="question-area">
+        <div class="meta-pregunta">
+          <span id="meta-categoria" class="badge"></span>
+          <span id="meta-dificultad" class="badge badge-dificultad"></span>
+          <span id="meta-premio" class="badge badge-premio"></span>
+        </div>
+        <div id="pregunta-box" class="pregunta-box">
+          <p id="pregunta-texto">Cargando pregunta...</p>
+        </div>
+        <div id="opciones" class="opciones-grid"></div>
+
+        <div id="public-result" class="public-result hidden"></div>
+        <div id="phone-result" class="phone-result hidden"></div>
+      </main>
+
+      <aside class="ladder" id="ladder-panel">
+        <h3>Premios</h3>
+        <ol id="ladder-list" class="ladder-list"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PANTALLA FIN DE JUEGO -->
+  <section id="screen-end" class="screen">
+    <div class="end-box">
+      <h2 id="end-title"></h2>
+      <p id="end-message"></p>
+      <div class="prize-final" id="end-prize"></div>
+      <div id="end-explicacion" class="end-explicacion"></div>
+      <button id="btn-jugar-otra-vez" class="btn btn-primary">Jugar de nuevo</button>
+      <button id="btn-ver-ranking-2" class="btn btn-secondary">Ver ranking</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="/js/game.js"></script>
+</body>
+</html>
