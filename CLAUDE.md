@@ -272,7 +272,8 @@ Al cambiar archivos del *app shell*, **subir la versión de la constante `CACHE`
 
 No toca el juego: se aloja aquí solo para aprovechar el despliegue en Vercel.
 
-- **Añadido `public/planta-3d/index.html`**: vista 3D fotorrealista de la planta química de Palos de la Frontera con los **3D Maps de la Maps JavaScript API** (`Map3DElement`, `v=beta`). URL: https://millonario-instrumentacion.vercel.app/planta-3d/
+- **`public/planta-3d/index.html` (versión gratuita, la que se sirve ahora)**: maqueta 3D con Three.js sobre imagen de satélite de Esri (`sat.jpg`, 2 × 2 km, ~1 m/px) y los tanques levantados en relieve a partir de la imagen. No necesita clave ni facturación. URL: https://millonario-instrumentacion.vercel.app/planta-3d/
+- **`public/planta-3d/google.html` (versión de pago, en espera)**: vista 3D fotorrealista con los **3D Maps de la Maps JavaScript API** (`Map3DElement`, `v=beta`). Funciona en cuanto el proyecto de Google Cloud tenga facturación (hoy da `BillingNotEnabledMapError`; Google pide un prepago reembolsable de 30 € para activarla). URL: https://millonario-instrumentacion.vercel.app/planta-3d/google.html
 - **Primero se probó con Photorealistic 3D Tiles (Map Tiles API + CesiumJS) y se descartó**: desde el 8/7/2025 Google no las sirve a proyectos con facturación en el EEE (la API responde 403/404). Google propone los 3D Maps de la Maps JavaScript API como alternativa.
 - **Diagnóstico en pantalla**: la página captura los errores que la Maps JavaScript API solo escribe en la consola (`ApiTargetBlockedMapError`, `RefererNotAllowedMapError`, etc.) y los muestra traducidos, para poder depurar desde el móvil.
 - **La clave de Google va en el propio HTML** (es una clave de navegador, visible por diseño). Debe estar restringida en Google Cloud al dominio `millonario-instrumentacion.vercel.app` y a la Maps JavaScript API.

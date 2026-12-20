@@ -1,153 +1,100 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planta química de Palos en 3D</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Mapa 3D interactivo de la planta química de Palos de la Frontera (Huelva) sobre imagen de satélite, con los tanques de almacenamiento levantados en relieve. Se gira, inclina y acerca con el dedo o el ratón, como una vista 3D de un mapa. Incluye accesos directos a la vista 3D de Google Maps y Google Earth.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1416;--ink:#eef3f2;--mut:#9fb2b0;--acc:#ff7a1a;--pan:rgba(11,20,22,.78)}
-*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b1416;--ink:#eef3f2;--mut:#9fb2b0;--acc:#ff7a1a;--pan:rgba(11,20,22,.78)}
+*{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
 #v{position:fixed;inset:0}
-#v gmp-map-3d{width:100%;height:100%;display:block}
-header{position:fixed;top:0;left:0;right:0;padding:16px 18px 40px;background:linear-gradient(var(--bg),transparent);pointer-events:none;z-index:2}
+header{position:fixed;top:0;left:0;right:0;padding:16px 18px 40px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
 h1{font:700 clamp(28px,6vw,46px)/1.05 "Barlow Condensed",sans-serif;margin:0}
 header p{margin:6px 0 0;color:var(--mut);font-size:15px}
 header b{color:var(--acc);font-weight:600}
-nav{position:fixed;left:12px;right:12px;bottom:max(28px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;z-index:2}
-nav button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff2a;background:var(--pan);color:var(--ink);backdrop-filter:blur(8px);cursor:pointer}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px}
+nav{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+nav button,nav a{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff2a;background:var(--pan);color:var(--ink);backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:7px;text-decoration:none;cursor:pointer}
+nav a{border-color:var(--acc)}nav a svg{color:var(--acc)}
 nav button[aria-pressed=true]{background:var(--acc);color:#1b0e04;border-color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#err{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;z-index:3;background:var(--bg)}
-#err div{max-width:520px}#err b{color:var(--acc)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#tag{position:fixed;transform:translate(-50%,-100%);pointer-events:none;text-align:center}
+#tag div{background:var(--acc);color:#1b0e04;font:700 15px/1.15 "Barlow Condensed",sans-serif;padding:6px 10px;border-radius:6px;white-space:nowrap}
+#tag small{display:block;font:600 12px Barlow,sans-serif}
+#tag i{display:block;width:2px;height:46px;margin:0 auto;background:var(--acc)}
+#n{position:fixed;top:118px;right:16px;width:44px;height:44px;border-radius:50%;background:var(--pan);border:1px solid #ffffff2a;display:grid;place-items:center;font:700 14px "Barlow Condensed";}
+#n span{position:absolute;inset:0;display:grid;place-items:center}
+#n svg{position:absolute;inset:0}
+footer{position:fixed;right:10px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 104px);font-size:12px;color:var(--mut);text-align:right;text-shadow:0 1px 3px #000;max-width:70vw}
 </style>
-</head>
-<body>
 <div id="v"></div>
+<div id="load">Cargando imagen de satélite…</div>
 <header><h1>Planta química de Palos en 3D</h1><p>Polo químico · Palos de la Frontera · <b>arrastra para girar, pellizca para acercar</b></p></header>
+<div id="tag" hidden><div>Moeve Química · Palos<small>fenol · acetona · cumeno</small></div><i></i></div>
+<div id="n" title="Norte"><svg viewBox="0 0 44 44"><path d="M22 5l5 12h-10z" fill="#ff7a1a"/></svg><span>N</span></div>
+<footer>Imagen: Esri World Imagery (Maxar y otros). Tanques detectados en la imagen; alturas aproximadas.</footer>
 <nav>
-  <button id="spin" aria-pressed="false">Girar solo</button>
-  <button id="top">Vista cenital</button>
-  <button id="reset">Vista inicial</button>
+<button id="spin" aria-pressed="true">Girar solo</button>
+<button id="top">Vista cenital</button>
+<button id="reset">Vista inicial</button>
+<a href="https://www.google.com/maps/@37.1826,-6.8905,320a,35y,30h,62t/data=!3m1!1e3" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Google Maps 3D</a>
+<a href="https://earth.google.com/web/@37.1826,-6.8905,20a,900d,35y,30h,62t,0r" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Google Earth</a>
 </nav>
-<div id="err"><div id="errTxt"></div></div>
-
-<script>
-// ── Configuración ───────────────────────────────────────────
-// Clave de Google Maps Platform. Necesita la "Maps JavaScript API" habilitada.
-// (Las Photorealistic 3D Tiles de la Map Tiles API no están disponibles para
-//  proyectos con facturación en el EEE; por eso se usan los "3D Maps" de la
-//  Maps JavaScript API, que Google indica como alternativa.)
-const GOOGLE_KEY = "AIzaSyCrMPY1g7PgG_DB1jEh6LzPdN34IaPSESU";
-// Centro de la planta (Moeve Química, Palos de la Frontera)
-const LAT = 37.1826, LNG = -6.8905;
-const START = { center: { lat: LAT, lng: LNG, altitude: 0 }, range: 1500, tilt: 62, heading: 30 };
-
-function showErr(html) {
-  document.getElementById('errTxt').innerHTML = html;
-  document.getElementById('err').style.display = 'grid';
-}
-
-// Diagnóstico: Google explica sus errores solo en la consola. Los capturamos
-// y los mostramos en pantalla traducidos, para poder verlos desde el móvil.
-const MAP_ERRORS = {
-  ApiNotActivatedMapError: 'La <b>Maps JavaScript API</b> no está habilitada en el proyecto de esta clave.',
-  ApiTargetBlockedMapError: 'La clave tiene <b>restricciones de API</b> que no incluyen la <b>Maps JavaScript API</b>. Añádela en la clave.',
-  RefererNotAllowedMapError: 'La <b>restricción de sitios web</b> de la clave no incluye este dominio. Añade <code>https://millonario-instrumentacion.vercel.app/*</code>.',
-  BillingNotEnabledMapError: 'El proyecto <b>no tiene facturación</b> vinculada.',
-  InvalidKeyMapError: 'La clave <b>no es válida</b>.',
-  ExpiredKeyMapError: 'La clave <b>ha caducado o se ha borrado</b>.',
-  MissingKeyMapError: 'Falta la clave en la petición.',
-  ProjectDeniedMapError: 'Google ha <b>bloqueado el proyecto</b> (revisa avisos en Google Cloud).'
-};
-const seen = [];
-['error', 'warn'].forEach(level => {
-  const orig = console[level].bind(console);
-  console[level] = (...args) => {
-    orig(...args);
-    const txt = args.map(a => (a && a.message) || String(a)).join(' ');
-    if (!/Google Maps JavaScript API|MapError|maps3d|WebGL/i.test(txt)) return;
-    seen.push(txt);
-    const code = Object.keys(MAP_ERRORS).find(k => txt.includes(k));
-    const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    showErr('<b>Google Maps no ha cargado.</b><br><br>' +
-      (code ? MAP_ERRORS[code] + '<br><br>' : '') +
-      '<small style="color:#9fb2b0">Detalle técnico:<br>' + seen.map(esc).join('<br>') + '</small>');
-  };
-});
-// Google llama a esta función si la clave no es válida o no está autorizada
-window.gm_authFailure = () => { if (!seen.length) showErr(
-  '<b>Google ha rechazado la clave.</b><br><br>Comprueba que la <b>Maps JavaScript API</b> está ' +
-  'habilitada en el proyecto y que la restricción de la clave permite este dominio y esa API.'); };
-
-// Cargador oficial de la Maps JavaScript API (bootstrap dinámico)
-(g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})
-({ key: GOOGLE_KEY, v: "beta", language: "es", region: "ES" });
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-let map, spinning = false;
-const spinBtn = document.getElementById('spin');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function setSpin(v) {
-  spinning = v;
-  spinBtn.setAttribute('aria-pressed', v);
-  if (!map) return;
-  if (v) {
-    map.flyCameraAround({
-      camera: { center: map.center, range: map.range, tilt: map.tilt, heading: map.heading },
-      durationMillis: 90000, rounds: 1
-    });
-  } else if (map.stopCameraAnimation) {
-    map.stopCameraAnimation();
-  }
-}
-
-function goTo(cam) {
-  spinning = false; spinBtn.setAttribute('aria-pressed', false);
-  if (map.stopCameraAnimation) map.stopCameraAnimation();
-  map.flyCameraTo({ endCamera: cam, durationMillis: 1500 });
-}
-
-(async () => {
-  try {
-    const { Map3DElement, Marker3DElement } = await google.maps.importLibrary('maps3d');
-    map = new Map3DElement({ ...START, mode: 'SATELLITE' });
-    document.getElementById('v').append(map);
-
-    try {
-      const pin = new Marker3DElement({
-        position: { lat: LAT, lng: LNG, altitude: 80 },
-        altitudeMode: 'RELATIVE_TO_GROUND', extruded: true,
-        label: 'Moeve Química · Palos'
-      });
-      map.append(pin);
-    } catch (e) { console.warn('Marcador no disponible:', e); }
-
-    // Al tocar el mapa se para el giro automático
-    ['pointerdown', 'wheel', 'touchstart'].forEach(ev =>
-      map.addEventListener(ev, () => { if (spinning) setSpin(false); }, { passive: true }));
-
-    // Al acabar una vuelta, empieza otra si el giro sigue activo
-    map.addEventListener('gmp-animationend', () => { if (spinning) setSpin(true); });
-
-    map.addEventListener('gmp-steadychange', function once(e) {
-      if (e.isSteady) { map.removeEventListener('gmp-steadychange', once); if (!reduce) setSpin(true); }
-    });
-  } catch (e) {
-    console.error(e);
-    showErr('<b>No se pudo cargar el mapa 3D de Google.</b><br><br>Comprueba que la <b>Maps JavaScript API</b> ' +
-      'está habilitada y que tu navegador tiene WebGL.');
-  }
+const TANKS=[[-439.6,994.8,6.8],[-541.7,921.9,56.0],[-862.5,885.4,36.1],[-61.5,804.2,6.6],[-920.8,832.3,36.1],[-979.2,779.2,36.4],[34.4,625.0,6.9],[37.5,591.7,6.2],[-110.4,563.5,8.0],[-74.0,557.3,7.0],[179.2,559.4,13.0],[131.2,552.1,12.8],[159.4,540.6,12.3],[110.4,532.3,11.8],[440.6,521.9,8.0],[139.6,522.9,12.4],[119.8,504.2,11.3],[47.9,487.5,7.3],[34.4,475.0,6.7],[-828.1,497.9,29.2],[136.5,462.5,9.6],[-435.4,454.2,9.2],[-789.6,447.9,26.1],[-869.8,437.5,22.5],[39.6,412.5,8.6],[280.2,409.4,15.0],[453.1,375.0,8.0],[410.4,375.0,8.6],[-824.0,377.1,26.7],[-728.1,378.1,31.4],[470.8,337.5,6.2],[-764.6,321.9,24.0],[-903.1,324.0,24.8],[310.4,304.2,7.7],[84.4,303.1,6.8],[383.3,301.0,6.4],[-662.5,254.2,15.6],[-980.2,252.1,22.4],[249.0,214.6,9.1],[-842.7,216.7,22.9],[-537.5,185.4,10.1],[170.8,180.2,9.5],[-876.0,185.4,24.8],[-914.6,158.3,21.6],[-454.2,143.8,8.2],[-752.1,149.0,16.0],[87.5,135.4,10.3],[-781.2,118.8,14.8],[-810.4,90.6,16.4],[-839.6,67.7,13.4],[213.5,57.3,25.1],[-169.8,38.5,9.6],[-876.0,35.4,23.2],[-227.1,-4.2,9.3],[-12.5,0.0,11.5],[-929.2,-11.5,21.7],[322.9,-31.2,8.4],[-40.6,-30.2,18.0],[-976.0,-57.3,21.1],[-746.9,-77.1,8.5],[-64.6,-106.2,7.9],[136.5,-147.9,6.2],[401.0,-129.2,30.0],[365.6,-159.4,6.4],[-428.1,-182.3,7.9],[443.8,-176.0,30.0],[-318.8,-202.1,16.2],[-755.2,-214.6,11.1],[485.4,-222.9,30.0],[447.9,-252.1,7.2],[635.4,-260.4,6.6],[-216.7,-264.6,7.0],[-256.2,-279.2,14.4],[-781.2,-289.6,6.4],[458.3,-306.2,7.0],[-379.2,-335.4,11.3],[-536.5,-342.7,11.9],[-374.0,-380.2,7.4],[-34.4,-397.9,6.4],[-180.2,-509.4,9.6],[-903.1,-493.7,36.9],[-331.2,-851.0,13.8],[282.3,-850.0,14.4],[447.9,-964.6,10.5]];
+const el=document.getElementById('v'),tag=document.getElementById('tag'),nEl=document.querySelector('#n svg');
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;el.appendChild(R.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x0b1416);sc.fog=new THREE.Fog(0x0b1416,1500,3200);
+const cam=new THREE.PerspectiveCamera(45,1,2,8000);
+const C=new THREE.OrbitControls(cam,R.domElement);
+C.enableDamping=true;C.maxPolarAngle=1.42;C.minDistance=60;C.maxDistance=2600;C.autoRotate=true;C.autoRotateSpeed=0.45;C.screenSpacePanning=false;
+const START={p:[520,620,780],t:[0,0,0]};
+function setView(p,t){cam.position.set(...p);C.target.set(...t);C.update()}
+setView(START.p,START.t);
+sc.add(new THREE.HemisphereLight(0xdbe8ff,0x3b3226,0.75));
+const sun=new THREE.DirectionalLight(0xfff1dc,1.0);sun.position.set(-600,900,700);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-1100,right:1100,top:1100,bottom:-1100,near:10,far:3000});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0008;sc.add(sun);
+const tex=new THREE.TextureLoader().load('sat.jpg',()=>{document.getElementById('load').remove();tag.hidden=false},undefined,()=>{document.getElementById('load').textContent='No se pudo cargar la imagen de satélite.'});
+tex.encoding=THREE.sRGBEncoding;tex.anisotropy=R.capabilities.getMaxAnisotropy();
+const gG=new THREE.PlaneGeometry(2000,2000);gG.rotateX(-Math.PI/2);
+const ground=new THREE.Mesh(gG,new THREE.MeshLambertMaterial({map:tex}));ground.receiveShadow=true;sc.add(ground);
+// apron beyond the image
+const ap=new THREE.Mesh(new THREE.PlaneGeometry(9000,9000).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({color:0x2a2a22}));ap.position.y=-0.5;sc.add(ap);
+const side=new THREE.MeshStandardMaterial({color:0xe9ecec,roughness:.55,metalness:.15});
+const capM=new THREE.MeshLambertMaterial({map:tex});
+TANKS.forEach(([x,z,r])=>{
+  const h=Math.max(7,Math.min(24,r*0.95));
+  const s=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,40,1,true),side);s.position.set(x,h/2,z);s.castShadow=true;sc.add(s);
+  const g=new THREE.CircleGeometry(r,40);g.rotateX(-Math.PI/2);g.translate(x,h+0.05,z);
+  const p=g.attributes.position,uv=g.attributes.uv;
+  for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+1000)/2000,1-(p.getZ(i)+1000)/2000);
+  const c=new THREE.Mesh(g,capM);c.castShadow=true;sc.add(c);
+});
+const PIN=new THREE.Vector3(0,40,0);
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const spin=document.getElementById('spin');
+function setSpin(v){C.autoRotate=v;spin.setAttribute('aria-pressed',v)}
+spin.onclick=()=>setSpin(!C.autoRotate);
+R.domElement.addEventListener('pointerdown',()=>setSpin(false));
+document.getElementById('top').onclick=()=>{setSpin(false);setView([0,1500,1],[0,0,0])};
+document.getElementById('reset').onclick=()=>{setView(START.p,START.t)};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)setSpin(false);
+const v=new THREE.Vector3();
+(function loop(){requestAnimationFrame(loop);C.update();R.render(sc,cam);
+  v.copy(PIN).project(cam);
+  tag.style.display=v.z<1?'':'none';tag.style.left=((v.x+1)/2*innerWidth)+'px';tag.style.top=((1-v.y)/2*innerHeight)+'px';
+  const a=Math.atan2(cam.position.x-C.target.x,cam.position.z-C.target.z);nEl.style.transform='rotate('+(a*180/Math.PI)+'deg)';
 })();
-
-spinBtn.onclick = () => setSpin(!spinning);
-document.getElementById('top').onclick = () => goTo({ center: START.center, range: 1800, tilt: 0, heading: 0 });
-document.getElementById('reset').onclick = () => goTo(START);
 }
 </script>
-</body>
-</html>
+</body></html>

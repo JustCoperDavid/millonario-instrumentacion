@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planta química de Palos en 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1416;--ink:#eef3f2;--mut:#9fb2b0;--acc:#ff7a1a;--pan:rgba(11,20,22,.78)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow:hidden}
+#v{position:fixed;inset:0}
+#v gmp-map-3d{width:100%;height:100%;display:block}
+header{position:fixed;top:0;left:0;right:0;padding:16px 18px 40px;background:linear-gradient(var(--bg),transparent);pointer-events:none;z-index:2}
+h1{font:700 clamp(28px,6vw,46px)/1.05 "Barlow Condensed",sans-serif;margin:0}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px}
+header b{color:var(--acc);font-weight:600}
+nav{position:fixed;left:12px;right:12px;bottom:max(28px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;z-index:2}
+nav button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff2a;background:var(--pan);color:var(--ink);backdrop-filter:blur(8px);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--acc);color:#1b0e04;border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#err{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;z-index:3;background:var(--bg)}
+#err div{max-width:520px}#err b{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="v"></div>
+<header><h1>Planta química de Palos en 3D</h1><p>Polo químico · Palos de la Frontera · <b>arrastra para girar, pellizca para acercar</b></p></header>
+<nav>
+  <button id="spin" aria-pressed="false">Girar solo</button>
+  <button id="top">Vista cenital</button>
+  <button id="reset">Vista inicial</button>
+</nav>
+<div id="err"><div id="errTxt"></div></div>
+
+<script>
+// ── Configuración ───────────────────────────────────────────
+// Clave de Google Maps Platform. Necesita la "Maps JavaScript API" habilitada.
+// (Las Photorealistic 3D Tiles de la Map Tiles API no están disponibles para
+//  proyectos con facturación en el EEE; por eso se usan los "3D Maps" de la
+//  Maps JavaScript API, que Google indica como alternativa.)
+const GOOGLE_KEY = "AIzaSyCrMPY1g7PgG_DB1jEh6LzPdN34IaPSESU";
+// Centro de la planta (Moeve Química, Palos de la Frontera)
+const LAT = 37.1826, LNG = -6.8905;
+const START = { center: { lat: LAT, lng: LNG, altitude: 0 }, range: 1500, tilt: 62, heading: 30 };
+
+function showErr(html) {
+  document.getElementById('errTxt').innerHTML = html;
+  document.getElementById('err').style.display = 'grid';
+}
+
+// Diagnóstico: Google explica sus errores solo en la consola. Los capturamos
+// y los mostramos en pantalla traducidos, para poder verlos desde el móvil.
+const MAP_ERRORS = {
+  ApiNotActivatedMapError: 'La <b>Maps JavaScript API</b> no está habilitada en el proyecto de esta clave.',
+  ApiTargetBlockedMapError: 'La clave tiene <b>restricciones de API</b> que no incluyen la <b>Maps JavaScript API</b>. Añádela en la clave.',
+  RefererNotAllowedMapError: 'La <b>restricción de sitios web</b> de la clave no incluye este dominio. Añade <code>https://millonario-instrumentacion.vercel.app/*</code>.',
+  BillingNotEnabledMapError: 'El proyecto <b>no tiene facturación</b> vinculada.',
+  InvalidKeyMapError: 'La clave <b>no es válida</b>.',
+  ExpiredKeyMapError: 'La clave <b>ha caducado o se ha borrado</b>.',
+  MissingKeyMapError: 'Falta la clave en la petición.',
+  ProjectDeniedMapError: 'Google ha <b>bloqueado el proyecto</b> (revisa avisos en Google Cloud).'
+};
+const seen = [];
+['error', 'warn'].forEach(level => {
+  const orig = console[level].bind(console);
+  console[level] = (...args) => {
+    orig(...args);
+    const txt = args.map(a => (a && a.message) || String(a)).join(' ');
+    if (!/Google Maps JavaScript API|MapError|maps3d|WebGL/i.test(txt)) return;
+    seen.push(txt);
+    const code = Object.keys(MAP_ERRORS).find(k => txt.includes(k));
+    const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    showErr('<b>Google Maps no ha cargado.</b><br><br>' +
+      (code ? MAP_ERRORS[code] + '<br><br>' : '') +
+      '<small style="color:#9fb2b0">Detalle técnico:<br>' + seen.map(esc).join('<br>') + '</small>');
+  };
+});
+// Google llama a esta función si la clave no es válida o no está autorizada
+window.gm_authFailure = () => { if (!seen.length) showErr(
+  '<b>Google ha rechazado la clave.</b><br><br>Comprueba que la <b>Maps JavaScript API</b> está ' +
+  'habilitada en el proyecto y que la restricción de la clave permite este dominio y esa API.'); };
+
+// Cargador oficial de la Maps JavaScript API (bootstrap dinámico)
+(g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})
+({ key: GOOGLE_KEY, v: "beta", language: "es", region: "ES" });
+</script>
+<script>
+{
+let map, spinning = false;
+const spinBtn = document.getElementById('spin');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function setSpin(v) {
+  spinning = v;
+  spinBtn.setAttribute('aria-pressed', v);
+  if (!map) return;
+  if (v) {
+    map.flyCameraAround({
+      camera: { center: map.center, range: map.range, tilt: map.tilt, heading: map.heading },
+      durationMillis: 90000, rounds: 1
+    });
+  } else if (map.stopCameraAnimation) {
+    map.stopCameraAnimation();
+  }
+}
+
+function goTo(cam) {
+  spinning = false; spinBtn.setAttribute('aria-pressed', false);
+  if (map.stopCameraAnimation) map.stopCameraAnimation();
+  map.flyCameraTo({ endCamera: cam, durationMillis: 1500 });
+}
+
+(async () => {
+  try {
+    const { Map3DElement, Marker3DElement } = await google.maps.importLibrary('maps3d');
+    map = new Map3DElement({ ...START, mode: 'SATELLITE' });
+    document.getElementById('v').append(map);
+
+    try {
+      const pin = new Marker3DElement({
+        position: { lat: LAT, lng: LNG, altitude: 80 },
+        altitudeMode: 'RELATIVE_TO_GROUND', extruded: true,
+        label: 'Moeve Química · Palos'
+      });
+      map.append(pin);
+    } catch (e) { console.warn('Marcador no disponible:', e); }
+
+    // Al tocar el mapa se para el giro automático
+    ['pointerdown', 'wheel', 'touchstart'].forEach(ev =>
+      map.addEventListener(ev, () => { if (spinning) setSpin(false); }, { passive: true }));
+
+    // Al acabar una vuelta, empieza otra si el giro sigue activo
+    map.addEventListener('gmp-animationend', () => { if (spinning) setSpin(true); });
+
+    map.addEventListener('gmp-steadychange', function once(e) {
+      if (e.isSteady) { map.removeEventListener('gmp-steadychange', once); if (!reduce) setSpin(true); }
+    });
+  } catch (e) {
+    console.error(e);
+    showErr('<b>No se pudo cargar el mapa 3D de Google.</b><br><br>Comprueba que la <b>Maps JavaScript API</b> ' +
+      'está habilitada y que tu navegador tiene WebGL.');
+  }
+})();
+
+spinBtn.onclick = () => setSpin(!spinning);
+document.getElementById('top').onclick = () => goTo({ center: START.center, range: 1800, tilt: 0, heading: 0 });
+document.getElementById('reset').onclick = () => goTo(START);
+}
+</script>
+</body>
+</html>
