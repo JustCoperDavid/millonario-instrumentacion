@@ -105,6 +105,7 @@ millonario-instrumentacion/
 │   ├── index.html
 │   ├── manifest.json          # Metadatos de instalación PWA
 │   ├── sw.js                  # Service worker (app shell offline)
+│   ├── planta-3d/index.html   # Página aparte: mapa 3D de la planta de Palos (no es parte del juego)
 │   ├── icons/                 # Iconos 192/512/maskable
 │   ├── css/style.css
 │   └── js/game.js             # Toda la lógica de cliente
@@ -266,6 +267,14 @@ Al cambiar archivos del *app shell*, **subir la versión de la constante `CACHE`
 ## Registro de cambios
 
 > Añadir una entrada por cada modificación relevante. Lo más reciente arriba.
+
+### 20/12/2026 — Página aparte con el mapa 3D de la planta de Palos
+
+No toca el juego: se aloja aquí solo para aprovechar el despliegue en Vercel.
+
+- **Añadido `public/planta-3d/index.html`**: vista 3D fotorrealista (Google Map Tiles API + CesiumJS) de la planta química de Palos de la Frontera. URL: https://millonario-instrumentacion.vercel.app/planta-3d/
+- **La clave de Google va en el propio HTML** (es una clave de navegador, visible por diseño). Debe estar restringida en Google Cloud al dominio `millonario-instrumentacion.vercel.app` y solo a la Map Tiles API.
+- **`public/sw.js`**: ignora `/planta-3d`, porque el respaldo de navegación guardaba cualquier página navegada como `/index.html` y habría sustituido el juego en la caché offline. No cambia el *app shell*, así que no hace falta subir `CACHE`.
 
 ### 2.1.0 — 14/08/2026 — Banco de 105 preguntas, sorteo y barajado de opciones
 

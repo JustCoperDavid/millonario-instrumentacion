@@ -43,6 +43,10 @@ self.addEventListener('fetch', (event) => {
   // La API siempre va a la red: el estado del juego nunca debe servirse de caché
   if (url.pathname.startsWith('/api/')) return;
 
+  // /planta-3d/ es una página independiente (mapa 3D): no se cachea ni pasa
+  // por el respaldo de navegación, para no sobrescribir el index.html del juego
+  if (url.pathname.startsWith('/planta-3d')) return;
+
   // Navegaciones: red primero, caché como respaldo offline
   if (request.mode === 'navigate') {
     event.respondWith(

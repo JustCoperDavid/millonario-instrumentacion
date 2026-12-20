@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planta química de Palos en 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<style>
+:root{--bg:#0b1416;--ink:#eef3f2;--mut:#9fb2b0;--acc:#ff7a1a;--pan:rgba(11,20,22,.78)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow:hidden}
+#v{position:fixed;inset:0}
+header{position:fixed;top:0;left:0;right:0;padding:16px 18px 40px;background:linear-gradient(var(--bg),transparent);pointer-events:none;z-index:2}
+h1{font:700 clamp(28px,6vw,46px)/1.05 "Barlow Condensed",sans-serif;margin:0}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px}
+header b{color:var(--acc);font-weight:600}
+nav{position:fixed;left:12px;right:12px;bottom:max(40px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;z-index:2}
+nav button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff2a;background:var(--pan);color:var(--ink);backdrop-filter:blur(8px);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--acc);color:#1b0e04;border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#err{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;z-index:3;background:var(--bg)}
+#err div{max-width:520px}#err b{color:var(--acc)}
+.cesium-viewer-bottom{z-index:2}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="v"></div>
+<header><h1>Planta química de Palos en 3D</h1><p>Polo químico · Palos de la Frontera · <b>arrastra para girar, pellizca para acercar</b></p></header>
+<nav>
+  <button id="spin" aria-pressed="true">Girar solo</button>
+  <button id="top">Vista cenital</button>
+  <button id="reset">Vista inicial</button>
+</nav>
+<div id="err"><div id="errTxt"></div></div>
+
+<script>
+// ── Configuración ───────────────────────────────────────────
+// Clave de Google Maps Platform (Map Tiles API).
+// Restríngela en Google Cloud a tu dominio de Vercel y a la Map Tiles API.
+const GOOGLE_KEY = "AIzaSyCrMPY1g7PgG_DB1jEh6LzPdN34IaPSESU";
+// Centro de la planta (Moeve Química, Palos de la Frontera)
+const LON = -6.8905, LAT = 37.1826, GROUND_H = 60; // altura elipsoidal aprox. del suelo (m)
+window.CESIUM_BASE_URL = "https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/";
+</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Cesium.js"></script>
+<script>
+{
+const showErr = html => { const e = document.getElementById('err'); document.getElementById('errTxt').innerHTML = html; e.style.display = 'grid'; };
+
+const viewer = new Cesium.Viewer('v', {
+  baseLayer: false, baseLayerPicker: false, geocoder: false, homeButton: false,
+  sceneModePicker: false, navigationHelpButton: false, timeline: false, animation: false,
+  fullscreenButton: false, infoBox: false, selectionIndicator: false, requestRenderMode: false
+});
+viewer.scene.globe.show = false;
+viewer.scene.skyAtmosphere.show = true;
+viewer.scene.backgroundColor = Cesium.Color.fromCssColorString('#0b1416');
+
+const center = Cesium.Cartesian3.fromDegrees(LON, LAT, GROUND_H);
+const START = { heading: 30, pitch: -32, range: 1400 };
+let heading = START.heading, pitch = START.pitch, range = START.range, spinning = true;
+
+function aim(h, p, r) {
+  viewer.camera.lookAt(center, new Cesium.HeadingPitchRange(
+    Cesium.Math.toRadians(h), Cesium.Math.toRadians(p), r));
+}
+
+(async () => {
+  try {
+    const tiles = await Cesium.Cesium3DTileset.fromUrl(
+      'https://tile.googleapis.com/v1/3dtiles/root.json?key=' + GOOGLE_KEY,
+      { showCreditsOnScreen: true });
+    viewer.scene.primitives.add(tiles);
+    aim(heading, pitch, range);
+  } catch (e) {
+    console.error(e);
+    showErr('<div><b>No se pudieron cargar las teselas 3D de Google.</b><br><br>' +
+      'Revisa que la <b>Map Tiles API</b> esté activada en el proyecto, que tenga facturación ' +
+      'y que la restricción de la clave permita este dominio.</div>');
+  }
+})();
+
+// Etiqueta de la planta
+viewer.entities.add({
+  position: Cesium.Cartesian3.fromDegrees(LON, LAT, GROUND_H + 90),
+  label: {
+    text: 'Moeve Química · Palos', font: '700 18px "Barlow Condensed", sans-serif',
+    fillColor: Cesium.Color.fromCssColorString('#1b0e04'),
+    showBackground: true, backgroundColor: Cesium.Color.fromCssColorString('#ff7a1a'),
+    backgroundPadding: new Cesium.Cartesian2(10, 6),
+    disableDepthTestDistance: Number.POSITIVE_INFINITY
+  },
+  polyline: {
+    positions: Cesium.Cartesian3.fromDegreesArrayHeights([LON, LAT, GROUND_H, LON, LAT, GROUND_H + 80]),
+    width: 2, material: Cesium.Color.fromCssColorString('#ff7a1a')
+  }
+});
+
+// Giro automático
+const spinBtn = document.getElementById('spin');
+function setSpin(v) { spinning = v; spinBtn.setAttribute('aria-pressed', v); }
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) setSpin(false);
+
+viewer.clock.onTick.addEventListener(() => {
+  if (!spinning) return;
+  const c = viewer.camera;
+  heading = Cesium.Math.toDegrees(c.heading) + 0.06;
+  pitch = Cesium.Math.toDegrees(c.pitch);
+  range = Cesium.Cartesian3.distance(c.positionWC, center);
+  aim(heading, pitch, range);
+});
+
+const canvas = viewer.scene.canvas;
+['pointerdown', 'wheel', 'touchstart'].forEach(ev => canvas.addEventListener(ev, () => setSpin(false), { passive: true }));
+
+spinBtn.onclick = () => setSpin(!spinning);
+document.getElementById('top').onclick = () => { setSpin(false); aim(0, -89.9, 1600); };
+document.getElementById('reset').onclick = () => { aim(START.heading, START.pitch, START.range); };
+}
+</script>
+</body>
+</html>
