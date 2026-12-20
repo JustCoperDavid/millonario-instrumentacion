@@ -274,6 +274,7 @@ No toca el juego: se aloja aquí solo para aprovechar el despliegue en Vercel.
 
 - **Añadido `public/planta-3d/index.html`**: vista 3D fotorrealista de la planta química de Palos de la Frontera con los **3D Maps de la Maps JavaScript API** (`Map3DElement`, `v=beta`). URL: https://millonario-instrumentacion.vercel.app/planta-3d/
 - **Primero se probó con Photorealistic 3D Tiles (Map Tiles API + CesiumJS) y se descartó**: desde el 8/7/2025 Google no las sirve a proyectos con facturación en el EEE (la API responde 403/404). Google propone los 3D Maps de la Maps JavaScript API como alternativa.
+- **Diagnóstico en pantalla**: la página captura los errores que la Maps JavaScript API solo escribe en la consola (`ApiTargetBlockedMapError`, `RefererNotAllowedMapError`, etc.) y los muestra traducidos, para poder depurar desde el móvil.
 - **La clave de Google va en el propio HTML** (es una clave de navegador, visible por diseño). Debe estar restringida en Google Cloud al dominio `millonario-instrumentacion.vercel.app` y a la Maps JavaScript API.
 - **`public/sw.js`**: ignora `/planta-3d`, porque el respaldo de navegación guardaba cualquier página navegada como `/index.html` y habría sustituido el juego en la caché offline. No cambia el *app shell*, así que no hace falta subir `CACHE`.
 

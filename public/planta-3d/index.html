@@ -49,10 +49,38 @@ function showErr(html) {
   document.getElementById('errTxt').innerHTML = html;
   document.getElementById('err').style.display = 'grid';
 }
+
+// Diagnóstico: Google explica sus errores solo en la consola. Los capturamos
+// y los mostramos en pantalla traducidos, para poder verlos desde el móvil.
+const MAP_ERRORS = {
+  ApiNotActivatedMapError: 'La <b>Maps JavaScript API</b> no está habilitada en el proyecto de esta clave.',
+  ApiTargetBlockedMapError: 'La clave tiene <b>restricciones de API</b> que no incluyen la <b>Maps JavaScript API</b>. Añádela en la clave.',
+  RefererNotAllowedMapError: 'La <b>restricción de sitios web</b> de la clave no incluye este dominio. Añade <code>https://millonario-instrumentacion.vercel.app/*</code>.',
+  BillingNotEnabledMapError: 'El proyecto <b>no tiene facturación</b> vinculada.',
+  InvalidKeyMapError: 'La clave <b>no es válida</b>.',
+  ExpiredKeyMapError: 'La clave <b>ha caducado o se ha borrado</b>.',
+  MissingKeyMapError: 'Falta la clave en la petición.',
+  ProjectDeniedMapError: 'Google ha <b>bloqueado el proyecto</b> (revisa avisos en Google Cloud).'
+};
+const seen = [];
+['error', 'warn'].forEach(level => {
+  const orig = console[level].bind(console);
+  console[level] = (...args) => {
+    orig(...args);
+    const txt = args.map(a => (a && a.message) || String(a)).join(' ');
+    if (!/Google Maps JavaScript API|MapError|maps3d|WebGL/i.test(txt)) return;
+    seen.push(txt);
+    const code = Object.keys(MAP_ERRORS).find(k => txt.includes(k));
+    const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    showErr('<b>Google Maps no ha cargado.</b><br><br>' +
+      (code ? MAP_ERRORS[code] + '<br><br>' : '') +
+      '<small style="color:#9fb2b0">Detalle técnico:<br>' + seen.map(esc).join('<br>') + '</small>');
+  };
+});
 // Google llama a esta función si la clave no es válida o no está autorizada
-window.gm_authFailure = () => showErr(
+window.gm_authFailure = () => { if (!seen.length) showErr(
   '<b>Google ha rechazado la clave.</b><br><br>Comprueba que la <b>Maps JavaScript API</b> está ' +
-  'habilitada en el proyecto y que la restricción de la clave permite este dominio y esa API.');
+  'habilitada en el proyecto y que la restricción de la clave permite este dominio y esa API.'); };
 
 // Cargador oficial de la Maps JavaScript API (bootstrap dinámico)
 (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})
